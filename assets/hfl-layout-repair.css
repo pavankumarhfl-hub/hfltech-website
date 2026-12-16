@@ -1,0 +1,30 @@
+/* Last-loaded HFL layout collision repair. */
+body:not(.hfl-minimal-home) main{min-width:0;max-width:100%;overflow-x:clip;text-align:left}
+body:not(.hfl-minimal-home) main :is(h1,h2,h3,h4,p,li,small,strong,em,a){min-width:0;max-width:100%;text-align:left;transform:none!important;float:none!important;white-space:normal!important;overflow-wrap:break-word;word-break:normal;hyphens:none}
+body:not(.hfl-minimal-home) main :is(h1,h2,h3,h4){position:relative!important;inset:auto!important;display:block!important;line-height:1.14!important;letter-spacing:-.045em!important;text-wrap:pretty!important}
+body:not(.hfl-minimal-home) main h1{font-size:clamp(2.35rem,5.5vw,4.6rem)!important;line-height:1.06!important;max-width:18ch}
+body:not(.hfl-minimal-home) main h2{font-size:clamp(1.8rem,3.8vw,3rem)!important;line-height:1.12!important}
+body:not(.hfl-minimal-home) main h3{font-size:clamp(1.15rem,2vw,1.55rem)!important;line-height:1.25!important}
+body:not(.hfl-minimal-home) main :is(p,li){font-size:clamp(.92rem,1.2vw,1rem);line-height:1.78!important}
+body:not(.hfl-minimal-home) main :is(.section-head,.section-heading){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;position:relative!important;inset:auto!important;float:none!important;transform:none!important;width:100%;max-width:780px;margin:0 0 34px!important;text-align:left!important}
+body:not(.hfl-minimal-home) main :is(.section-head,.section-heading)>*{position:relative!important;inset:auto!important;float:none!important;transform:none!important;grid-column:auto!important;grid-row:auto!important;width:auto;max-width:100%;margin:0!important;text-align:left!important}
+body:not(.hfl-minimal-home) main :is(.section-head,.section-heading) h2{margin:4px 0 8px!important}
+body:not(.hfl-minimal-home) main :is(.section-head,.section-heading) p{max-width:68ch!important;margin:0!important}
+body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;width:100%;min-width:0}
+body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid)>:is(.card,.status-card,.astra-story,.work-card,article){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;position:relative!important;inset:auto!important;float:none!important;transform:none!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;min-height:0!important;width:100%;max-width:100%;gap:12px!important;padding:24px!important;overflow-wrap:anywhere}
+body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid)>:is(.card,.status-card,.astra-story,.work-card,article)>*{position:relative!important;inset:auto!important;float:none!important;transform:none!important;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;align-self:auto!important;width:auto;max-width:100%;margin-top:0;margin-bottom:0}
+body:not(.hfl-minimal-home) main :is(.feature,.about-panel){min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(24px,4vw,56px)!important}
+body:not(.hfl-minimal-home) main :is(.copy,.visual,.wrap,.section,.card,.feature-card){min-width:0;max-width:100%}
+body:not(.hfl-minimal-home) main :is(.hero-actions,.actions,.company-links){display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important}
+body:not(.hfl-minimal-home) main :is(.button,.ghost,.link,.cta){position:relative!important;inset:auto!important;float:none!important;transform:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:100%!important;min-height:42px;white-space:normal!important;line-height:1.4!important;text-align:left!important}
+body:not(.hfl-minimal-home) main img,body:not(.hfl-minimal-home) main video,body:not(.hfl-minimal-home) main svg{max-width:100%;height:auto}
+@media(max-width:900px){body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:680px){
+body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid,.feature,.about-panel){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+body:not(.hfl-minimal-home) main :is(.grid3,.page-grid,.ecosystem-grid,.status-grid,.astra-stories,.astra-roadmap-grid,.work-grid)>:is(.card,.status-card,.astra-story,.work-card,article){padding:24px 0!important;border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body:not(.hfl-minimal-home) main h1{font-size:clamp(2.2rem,10vw,3.35rem)!important;max-width:17ch;line-height:1.08!important}
+body:not(.hfl-minimal-home) main h2{font-size:clamp(1.8rem,8vw,2.5rem)!important;line-height:1.12!important}
+body:not(.hfl-minimal-home) main :is(.section,.hero,.page-hero,.astra-hero,.robotics-hero){padding-top:64px!important;padding-bottom:58px!important}
+body:not(.hfl-minimal-home) main :is(.hero-actions,.actions,.company-links){flex-direction:column!important;align-items:flex-start!important}
+}
+@media(prefers-reduced-motion:reduce){body:not(.hfl-minimal-home) main *{animation:none!important;transition:none!important}}
