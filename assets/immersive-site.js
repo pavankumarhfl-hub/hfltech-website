@@ -1,3 +1,4 @@
+(()=>{if(!document.querySelector('link[data-hfl-unified]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/hfl-unified.css';link.dataset.hflUnified='true';document.head.appendChild(link);}})();
 /* Compatibility loader: the page-specific scene engine owns visual selection. */
 /* SEO-ADD: Items #11, #13, #15, #16 — load non-blocking shared SEO enhancements on pages using the global immersive loader. */
 (()=>{if(document.querySelector('script[data-seo-enhancements]'))return;const s=document.createElement('script');s.src='/assets/seo-enhancements.js';s.defer=true;s.dataset.seoEnhancements='true';document.head.appendChild(s)})();
