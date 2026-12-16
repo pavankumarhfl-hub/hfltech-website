@@ -414,3 +414,16 @@ main .card,main .feature-card,main .project-card,main .ecosystem-card,main .reso
 @media(hover:hover) and (pointer:fine){.button-primary:hover,.button:hover,.nav-contact:hover{filter:brightness(1.08);transform:translateY(-1px)}}
 @media(max-width:760px){.hfl-journal{padding:56px 20px}.hfl-journal-head{grid-template-columns:1fr;gap:8px;margin-bottom:24px}.hfl-journal-list>a{grid-template-columns:32px minmax(0,1fr);gap:8px 14px;padding:20px 0}.journal-topic{grid-column:2}.hfl-journal-list strong{grid-column:2}.journal-read{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* HFL shared Linear-inspired visual layer */
+:root{--hfl-bg:#08090A;--hfl-panel:#0F1011;--hfl-panel-hover:#161718;--hfl-modal:#23252A;--hfl-fg:#F7F8F8;--hfl-muted:#8A8F98;--hfl-accent:#5E6AD2;--hfl-line:rgba(255,255,255,.08)}
+html,body{background:var(--hfl-bg)!important;color:var(--hfl-fg)!important;font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;font-feature-settings:"cv01","ss03"}
+h1,h2,h3,h4,h5,h6{font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;color:var(--hfl-fg)!important;letter-spacing:-.04em!important}
+p,li{color:var(--hfl-muted)}
+header,.site-header,.topbar{background:rgba(8,9,10,.78)!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid var(--hfl-line)!important}
+.card,.feature-card,.project-card,.resource-card,.notice,.pricing-card{background:var(--hfl-panel)!important;border:1px solid var(--hfl-line)!important;border-radius:12px!important;box-shadow:none!important}
+.card:hover,.feature-card:hover,.project-card:hover,.resource-card:hover{background:var(--hfl-panel-hover)!important;border-color:rgba(255,255,255,.15)!important}
+button,.button,.btn,.primary{border-radius:8px!important}
+footer,.footer,.site-footer{background:var(--hfl-bg)!important;border-top:1px solid var(--hfl-line)!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
