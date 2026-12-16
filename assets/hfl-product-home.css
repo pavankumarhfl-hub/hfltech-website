@@ -160,3 +160,25 @@ body.hfl-minimal-home{background:#08090a;color:#f7f8f8;min-height:100vh}
 .hfl-minimal-home .hm-final h2{font-size:45px}
 .hfl-minimal-home .hm-footer{margin:0 18px;padding:25px 0 22px}
 }
+
+/* HFL homepage: editorial left alignment and safe line wrapping. */
+.hfl-minimal-home .hm-hero{text-align:left}
+.hfl-minimal-home .hm-hero-copy{margin:0;max-width:790px;text-align:left}
+.hfl-minimal-home .hm-eyebrow{justify-content:flex-start}
+.hfl-minimal-home .hm-hero-copy>p{margin-left:0;margin-right:0}
+.hfl-minimal-home .hm-actions{justify-content:flex-start}
+.hfl-minimal-home .hm-product-window{margin-left:0;margin-right:0;width:min(1080px,100%)}
+.hfl-minimal-home .hm-hero-foot{margin-left:0;margin-right:0}
+.hfl-minimal-home .hm-section-head{justify-items:start;text-align:left}
+.hfl-minimal-home .hm-section-head>*{text-align:left}
+.hfl-minimal-home .hm-feature-copy,.hfl-minimal-home .hm-final{text-align:left}
+.hfl-minimal-home .hm-final .hm-actions{justify-content:flex-start}
+.hfl-minimal-home .hm-final>p{margin-left:0;margin-right:0}
+.hfl-minimal-home .hm-footer{text-align:left}
+.hfl-minimal-home :is(h1,h2,h3,p){overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty}
+@media(max-width:760px){
+ .hfl-minimal-home .hm-hero-copy{max-width:100%}
+ .hfl-minimal-home .hm-product-window{width:100%}
+ .hfl-minimal-home .hm-section-head{display:flex;flex-direction:column;align-items:flex-start}
+ .hfl-minimal-home .hm-final .hm-actions{align-items:flex-start}
+}
