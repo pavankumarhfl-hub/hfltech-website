@@ -258,4 +258,4 @@ services:
         destination: /not-found.html
       - type: rewrite
         source: /agentmesh/runtime
-        destination: /evidence.html
+        destination: /runtime-v2.html
