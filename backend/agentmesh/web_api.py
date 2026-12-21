@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 from .memory import InMemoryMemory
 from .policy import DenyAllPolicy
-from .providers import OpenAICompatibleProvider
+from .providers import FallbackProvider, build_provider_chain
 from .runtime import Agent, AgentConfig
 from .tools import ToolRegistry
 
@@ -50,6 +50,22 @@ def api_root() -> dict[str, Any]:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/v1/providers")
+def providers_status() -> list[dict[str, str]]:
+    try:
+        return build_provider_chain().public_status()
+    except RuntimeError:
+        raw = os.getenv("AGENTMESH_PROVIDERS", "").strip()
+        rows = []
+        for entry in raw.split(",") if raw else []:
+            try:
+                name, model, base_url = entry.strip().split(":", 2)
+                rows.append({"name": name, "model": model, "base_url": base_url, "state": "skipped_no_key"})
+            except ValueError:
+                continue
+        return rows
 
 app.add_middleware(
     CORSMiddleware,
@@ -141,16 +157,10 @@ def _memory(session_id: str) -> InMemoryMemory:
 
 
 def _agent(session_id: str) -> Agent:
-    api_key = os.getenv("OPENAI_API_KEY") or os.getenv("AGENTMESH_API_KEY")
-    if not api_key and "api.openai.com" in BASE_URL:
-        raise HTTPException(status_code=503, detail="AgentMesh model provider is not configured.")
-    provider = OpenAICompatibleProvider(
-        MODEL,
-        BASE_URL,
-        api_key=api_key,
-        timeout=float(os.getenv("AGENTMESH_MODEL_TIMEOUT", "120")),
-        require_key="api.openai.com" in BASE_URL,
-    )
+    try:
+        provider = build_provider_chain()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
     return Agent(
         provider,
         ToolRegistry(),
