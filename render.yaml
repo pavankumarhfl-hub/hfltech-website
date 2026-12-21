@@ -77,25 +77,13 @@ services:
         source: /astra-mission-software.html
         destination: /404
       - type: redirect
-        source: /agentmesh.html
-        destination: /agentmesh
-      - type: redirect
-        source: /pricing.html
-        destination: /pricing
-      - type: redirect
         source: /solutions.html
         destination: /services
       - type: redirect
         source: /technology.html
         destination: /engineering
       - type: redirect
-        source: /engineering.html
-        destination: /engineering
-      - type: redirect
         source: /docs.html
-        destination: /docs
-      - type: redirect
-        source: /documentation.html
         destination: /docs
       - type: redirect
         source: /developers.html
@@ -103,9 +91,6 @@ services:
       - type: redirect
         source: /agentmesh-control.html
         destination: /agentmesh
-      - type: redirect
-        source: /research.html
-        destination: /research
       - type: redirect
         source: /projects.html
         destination: /research
@@ -116,32 +101,14 @@ services:
         source: /roadmap.html
         destination: /research
       - type: redirect
-        source: /company.html
-        destination: /company
-      - type: redirect
         source: /founder.html
         destination: /company
-      - type: redirect
-        source: /contact.html
-        destination: /contact
-      - type: redirect
-        source: /privacy.html
-        destination: /privacy
       - type: redirect
         source: /privacy-policy.html
         destination: /privacy
       - type: redirect
         source: /privacy-policy/
         destination: /privacy
-      - type: redirect
-        source: /terms.html
-        destination: /terms
-      - type: redirect
-        source: /cookies.html
-        destination: /cookies
-      - type: redirect
-        source: /refund-policy.html
-        destination: /refund-policy
       - type: redirect
         source: /blog.html
         destination: /research
