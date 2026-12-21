@@ -160,6 +160,86 @@ services:
         source: /refund-policy.html
         destination: /refund-policy
         status: 301
+      - type: redirect
+        source: /privacy-policy/
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /privacy-policy.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /volunteer
+        destination: https://hflfoundation.in/volunteer
+        status: 301
+      - type: redirect
+        source: /blog.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /blog-agentmesh.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /blog-ai-agents.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /careers.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /internships.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /press.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /investors.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /trust-center.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /security.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /changelog.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /status.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /now.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /achievements.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /community.html
+        destination: https://hflfoundation.in/
+        status: 301
+      - type: redirect
+        source: /astra-careers.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /hfl-astra-space-technologies.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /robotics
+        destination: /404
+        status: 410
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
