@@ -233,6 +233,7 @@ class ScriptedProvider:
     def __init__(self, responses: list[ChatResponse | Exception]) -> None:
         self.responses = list(responses)
         self.calls = 0
+        self.name, self.model, self.base_url = "scripted", "test", "test"
 
     def complete(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> ChatResponse:
         if self.calls >= len(self.responses):
