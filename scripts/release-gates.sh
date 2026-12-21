@@ -27,7 +27,10 @@ if grep -E '\.html|/education|/volunteer|/cyber|/ecosystem|/robotics|/astra' sit
   exit 1
 fi
 
-echo "[4/4] Checking required canonical routes and security headers"
+echo "[4/5] Running deterministic AgentMesh runtime tests"
+node scripts/test-agentmesh-runtime.cjs
+
+echo "[5/5] Checking required canonical routes and security headers"
 for route in / /agentmesh /services /pricing /engineering /docs /research /company /contact /privacy /terms /cookies /refund-policy; do
   grep -Fq "https://hfltech.in${route}" sitemap.xml || { echo "FAIL: missing sitemap route ${route}" >&2; exit 1; }
 done
