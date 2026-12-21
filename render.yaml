@@ -221,9 +221,6 @@ services:
         source: /blog-ai-agent-architecture.html
         destination: /research
       - type: redirect
-        source: /blog-ai-agents.html
-        destination: /research
-      - type: redirect
         source: /blog-ai-ml-project-portfolio-students.html
         destination: /research
       - type: redirect
@@ -307,30 +304,6 @@ services:
       - type: redirect
         source: /blog-space-technology-roadmap-stages.html
         destination: /research
-      - type: redirect
-        source: /astra-launch-systems.html
-        destination: /research
-      - type: redirect
-        source: /astra-mission-software.html
-        destination: /research
-      - type: redirect
-        source: /astra-satellite-systems.html
-        destination: /research
-      - type: redirect
-        source: /robotics.html
-        destination: /research
-      - type: redirect
-        source: /cyber.html
-        destination: https://hflfoundation.in/
-      - type: redirect
-        source: /ecosystem.html
-        destination: https://hflfoundation.in/
-      - type: redirect
-        source: /education.html
-        destination: https://hflfoundation.in/education
-      - type: redirect
-        source: /volunteer.html
-        destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /company-directory.html
         destination: /company
