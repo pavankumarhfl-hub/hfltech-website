@@ -101,9 +101,6 @@ services:
         source: /developers.html
         destination: /docs
       - type: redirect
-        source: /evidence.html
-        destination: /agentmesh/runtime
-      - type: redirect
         source: /agentmesh-control.html
         destination: /agentmesh
       - type: redirect
