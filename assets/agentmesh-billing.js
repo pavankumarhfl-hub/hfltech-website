@@ -17,7 +17,7 @@
       button.disabled = true;
       say("Preparing secure UPI checkout…");
       try {
-        const response = await fetch(API + "/api/billing/orders", {
+        const response = await fetch(API + "/billing/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
           body: JSON.stringify({ plan })
@@ -25,12 +25,12 @@
         const order = await response.json();
         if (!response.ok) throw new Error(order.error || "Could not create your order.");
         const checkout = new Razorpay({
-          key: order.keyId,
+          key: order.key_id,
           amount: order.amount,
           currency: order.currency,
           name: "HFL Tech",
           description: order.description,
-          order_id: order.orderId,
+          order_id: order.order_id,
           image: "https://hfltech.in/assets/hfl-tech-og.svg",
           prefill: {},
           theme: { color: "#d7d7d7" },
@@ -38,7 +38,7 @@
           handler: async (result) => {
             say("Payment received by checkout. Verifying capture with Razorpay…");
             try {
-              const verified = await fetch(API + "/api/billing/verify", {
+              const verified = await fetch(API + "/billing/verify", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
                 body: JSON.stringify(result)
