@@ -27,17 +27,178 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: "public, max-age=86400"
-
     routes:
       - type: redirect
+        source: /education.html
+        destination: https://hflfoundation.in/education
+        status: 301
+      - type: redirect
+        source: /volunteer.html
+        destination: https://hflfoundation.in/volunteer
+        status: 301
+      - type: redirect
+        source: /cyber.html
+        destination: https://hflfoundation.in/
+        status: 301
+      - type: redirect
+        source: /ecosystem.html
+        destination: https://hflfoundation.in/
+        status: 301
+      - type: redirect
+        source: /blog-hfl-ecosystem.html
+        destination: https://hflfoundation.in/
+        status: 301
+      - type: redirect
+        source: /astra-internships.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /robotics.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /hfl-astra-space-technologies.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /astra-satellite-systems.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /astra-launch-systems.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /astra-mission-software.html
+        destination: /404
+        status: 410
+      - type: redirect
+        source: /foundation.html
+        destination: https://hflfoundation.in/
+        status: 301
+      - type: redirect
+        source: /agentmesh.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /pricing.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /solutions.html
+        destination: /services
+        status: 301
+      - type: redirect
+        source: /technology.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /engineering.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /docs.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /documentation.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /developers.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /evidence.html
+        destination: /agentmesh/runtime
+        status: 301
+      - type: redirect
+        source: /agentmesh-control.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /research.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /projects.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /flux-ai.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /roadmap.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /company.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /founder.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /contact.html
+        destination: /contact
+        status: 301
+      - type: redirect
         source: /privacy.html
-        destination: /privacy-policy/
+        destination: /privacy
         status: 301
       - type: redirect
-        source: /privacy-policy.html
-        destination: /privacy-policy/
+        source: /terms.html
+        destination: /terms
         status: 301
       - type: redirect
+        source: /cookies.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /refund-policy.html
+        destination: /refund-policy
+        status: 301
+      - type: rewrite
+        source: /agentmesh
+        destination: /agentmesh-v2.html
+      - type: rewrite
+        source: /pricing
+        destination: /pricing-v2.html
+      - type: rewrite
+        source: /services
+        destination: /services.html
+      - type: rewrite
+        source: /engineering
+        destination: /engineering-v2.html
+      - type: rewrite
+        source: /docs
+        destination: /docs-v2.html
+      - type: rewrite
+        source: /research
+        destination: /research-v2.html
+      - type: rewrite
+        source: /company
+        destination: /company-v2.html
+      - type: rewrite
+        source: /contact
+        destination: /contact-v2.html
+      - type: rewrite
         source: /privacy
-        destination: /privacy-policy/
-        status: 301
+        destination: /privacy-v2.html
+      - type: rewrite
+        source: /terms
+        destination: /terms-v2.html
+      - type: rewrite
+        source: /cookies
+        destination: /cookies-v2.html
+      - type: rewrite
+        source: /refund-policy
+        destination: /refund-v2.html
+      - type: rewrite
+        source: /404
+        destination: /not-found.html
+      - type: rewrite
+        source: /agentmesh/runtime
+        destination: /evidence.html
