@@ -29,7 +29,7 @@
 })();
 
 (function(){
-  if(window.__hflAgentMeshLoaded)return;window.__hflAgentMeshLoaded=true;
+  if(window.__hflAgentMeshLoaded || window.HFL_AGENTMESH_CHAT_ENABLED!==true)return;window.__hflAgentMeshLoaded=true;
   const API=window.HFL_AGENTMESH_API||'https://agentmesh-hfltech-api.onrender.com';
   const style=document.createElement('style');
   style.textContent=`
