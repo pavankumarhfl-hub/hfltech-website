@@ -62,7 +62,7 @@ def providers_status() -> list[dict[str, str]]:
         raw = f"openai:{MODEL}:{BASE_URL}"
     usual_keys = {"groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY", "cerebras": "CEREBRAS_API_KEY", "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
     for entry in raw.split(","):
-        match = re.fullmatch(r"([^:,\\s]+):(.+):(https?://.+)", entry.strip())
+        match = re.fullmatch(r"([^:,\s]+):(.+):(https?://.+)", entry.strip())
         if not match:
             continue
         name, model, base_url = match.groups()
