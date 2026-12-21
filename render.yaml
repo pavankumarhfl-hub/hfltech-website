@@ -317,6 +317,15 @@ services:
         source: /indias-first-super-intelligent-system.html
         destination: /research
 
+      - type: redirect
+        source: /privacy-policy/index.html
+        destination: /privacy
+      - type: redirect
+        source: /legal/acceptable-use.html
+        destination: /terms
+      - type: redirect
+        source: /legal/cookies.html
+        destination: /cookies
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
