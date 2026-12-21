@@ -319,6 +319,7 @@ services:
       - type: redirect
         source: /indias-first-super-intelligent-system.html
         destination: /research
+
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
