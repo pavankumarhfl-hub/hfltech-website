@@ -2,8 +2,20 @@
   const API = "https://agentmesh-hfltech-api.onrender.com";
   const status = document.getElementById("billing-status");
   const token = () => sessionStorage.getItem("hfltech_session") || "";
+  const buttons = [...document.querySelectorAll(".agentmesh-buy")];
+  fetch(API + "/billing/config").then((r) => r.json()).then((config) => {
+    if (!config.enabled) {
+      buttons.forEach((button) => { button.disabled = true; button.setAttribute("aria-disabled", "true"); });
+      say("UPI checkout is being prepared. HFL Tech must finish persistent account storage, database setup, Razorpay merchant configuration and INR plan pricing before purchases can open.");
+    } else {
+      say("Secure UPI checkout is available. Payments are confirmed automatically after Razorpay capture.");
+    }
+  }).catch(() => {
+    buttons.forEach((button) => { button.disabled = true; button.setAttribute("aria-disabled", "true"); });
+    say("Billing status could not be checked. Checkout is temporarily unavailable.");
+  });
   const say = (message) => { if (status) status.textContent = message; };
-  document.querySelectorAll(".agentmesh-buy").forEach((button) => {
+  buttons.forEach((button) => {
     button.addEventListener("click", async () => {
       if (!token()) {
         location.href = "/auth.html?mode=login&next=" + encodeURIComponent("/pricing");
