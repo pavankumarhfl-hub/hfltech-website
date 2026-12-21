@@ -8,7 +8,7 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Frame-Options
         value: DENY
@@ -27,17 +27,235 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: "public, max-age=86400"
-
     routes:
       - type: redirect
+        source: /education.html
+        destination: https://hflfoundation.in/education
+      - type: redirect
+        source: /volunteer.html
+        destination: https://hflfoundation.in/volunteer
+      - type: redirect
+        source: /volunteer
+        destination: https://hflfoundation.in/volunteer
+      - type: redirect
+        source: /cyber.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /ecosystem.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /blog-hfl-ecosystem.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /foundation.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /community.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /astra-internships.html
+        destination: /404
+      - type: redirect
+        source: /astra-careers.html
+        destination: /404
+      - type: redirect
+        source: /robotics.html
+        destination: /404
+      - type: redirect
+        source: /robotics
+        destination: /404
+      - type: redirect
+        source: /hfl-astra-space-technologies.html
+        destination: /404
+      - type: redirect
+        source: /astra-satellite-systems.html
+        destination: /404
+      - type: redirect
+        source: /astra-launch-systems.html
+        destination: /404
+      - type: redirect
+        source: /astra-mission-software.html
+        destination: /404
+      - type: redirect
+        source: /agentmesh.html
+        destination: /agentmesh
+      - type: redirect
+        source: /pricing.html
+        destination: /pricing
+      - type: redirect
+        source: /solutions.html
+        destination: /services
+      - type: redirect
+        source: /technology.html
+        destination: /engineering
+      - type: redirect
+        source: /engineering.html
+        destination: /engineering
+      - type: redirect
+        source: /docs.html
+        destination: /docs
+      - type: redirect
+        source: /documentation.html
+        destination: /docs
+      - type: redirect
+        source: /developers.html
+        destination: /docs
+      - type: redirect
+        source: /evidence.html
+        destination: /agentmesh/runtime
+      - type: redirect
+        source: /agentmesh-control.html
+        destination: /agentmesh
+      - type: redirect
+        source: /research.html
+        destination: /research
+      - type: redirect
+        source: /projects.html
+        destination: /research
+      - type: redirect
+        source: /flux-ai.html
+        destination: /research
+      - type: redirect
+        source: /roadmap.html
+        destination: /research
+      - type: redirect
+        source: /company.html
+        destination: /company
+      - type: redirect
+        source: /founder.html
+        destination: /company
+      - type: redirect
+        source: /contact.html
+        destination: /contact
+      - type: redirect
         source: /privacy.html
-        destination: /privacy-policy/
-        status: 301
+        destination: /privacy
       - type: redirect
         source: /privacy-policy.html
-        destination: /privacy-policy/
-        status: 301
+        destination: /privacy
       - type: redirect
+        source: /privacy-policy/
+        destination: /privacy
+      - type: redirect
+        source: /terms.html
+        destination: /terms
+      - type: redirect
+        source: /cookies.html
+        destination: /cookies
+      - type: redirect
+        source: /refund-policy.html
+        destination: /refund-policy
+      - type: redirect
+        source: /blog.html
+        destination: /research
+      - type: redirect
+        source: /blog-agentmesh.html
+        destination: /research
+      - type: redirect
+        source: /blog-ai-agents.html
+        destination: /research
+      - type: redirect
+        source: /careers.html
+        destination: /company
+      - type: redirect
+        source: /internships.html
+        destination: /company
+      - type: redirect
+        source: /press.html
+        destination: /contact
+      - type: redirect
+        source: /investors.html
+        destination: /contact
+      - type: redirect
+        source: /trust-center.html
+        destination: /engineering
+      - type: redirect
+        source: /security.html
+        destination: /engineering
+      - type: redirect
+        source: /changelog.html
+        destination: /agentmesh
+      - type: redirect
+        source: /status.html
+        destination: /agentmesh
+      - type: redirect
+        source: /now.html
+        destination: /company
+      - type: redirect
+        source: /achievements.html
+        destination: /company
+      - type: redirect
+        source: /agentmesh-context.html
+        destination: /docs
+      - type: redirect
+        source: /agentmesh-orchestrate.html
+        destination: /docs
+      - type: redirect
+        source: /agentmesh-evaluate.html
+        destination: /docs
+      - type: redirect
+        source: /enterprise.html
+        destination: /contact
+      - type: redirect
+        source: /competitive-landscape.html
+        destination: /research
+      - type: redirect
+        source: /benchmarks.html
+        destination: /research
+      - type: redirect
+        source: /insights.html
+        destination: /research
+      - type: redirect
+        source: /product-directory.html
+        destination: /agentmesh
+      - type: redirect
+        source: /about-pavan-kumar-bn.html
+        destination: /company
+      - type: redirect
+        source: /foundation
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /education
+        destination: https://hflfoundation.in/education
+      - type: rewrite
+        source: /agentmesh
+        destination: /agentmesh-v2.html
+      - type: rewrite
+        source: /pricing
+        destination: /pricing-v2.html
+      - type: rewrite
+        source: /services
+        destination: /services.html
+      - type: rewrite
+        source: /engineering
+        destination: /engineering-v2.html
+      - type: rewrite
+        source: /docs
+        destination: /docs-v2.html
+      - type: rewrite
+        source: /research
+        destination: /research-v2.html
+      - type: rewrite
+        source: /company
+        destination: /company-v2.html
+      - type: rewrite
+        source: /contact
+        destination: /contact-v2.html
+      - type: rewrite
         source: /privacy
-        destination: /privacy-policy/
-        status: 301
+        destination: /privacy-v2.html
+      - type: rewrite
+        source: /terms
+        destination: /terms-v2.html
+      - type: rewrite
+        source: /cookies
+        destination: /cookies-v2.html
+      - type: rewrite
+        source: /refund-policy
+        destination: /refund-v2.html
+      - type: rewrite
+        source: /404
+        destination: /not-found.html
+      - type: rewrite
+        source: /agentmesh/runtime
+        destination: /runtime-v2.html

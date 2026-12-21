@@ -1,0 +1,12 @@
+name: HFL Tech release gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  release-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run production-surface security and SEO checks
+        run: bash scripts/release-gates.sh

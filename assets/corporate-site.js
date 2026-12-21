@@ -1,0 +1,1 @@
+(()=>{const b=document.querySelector('.navtoggle'),n=document.querySelector('.navlinks');if(b&&n)b.addEventListener('click',()=>{const open=n.classList.toggle('open');b.setAttribute('aria-expanded',String(open));});})();
