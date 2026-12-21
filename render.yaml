@@ -29,6 +29,27 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
+        source: /agentmesh.html
+        destination: /agentmesh
+      - type: redirect
+        source: /pricing.html
+        destination: /pricing
+      - type: redirect
+        source: /documentation.html
+        destination: /docs
+      - type: redirect
+        source: /docs.html
+        destination: /docs
+      - type: redirect
+        source: /engineering.html
+        destination: /engineering
+      - type: redirect
+        source: /research.html
+        destination: /research
+      - type: redirect
+        source: /contact.html
+        destination: /contact
+      - type: redirect
         source: /education.html
         destination: https://hflfoundation.in/education
       - type: redirect
@@ -319,7 +340,7 @@ services:
         destination: /company-v2.html
       - type: rewrite
         source: /contact
-        destination: /contact-v2.html
+        destination: /contact-linear.html
       - type: rewrite
         source: /privacy
         destination: /privacy-v2.html
