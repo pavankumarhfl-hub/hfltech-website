@@ -8,7 +8,7 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Frame-Options
         value: DENY
@@ -184,6 +184,39 @@ services:
       - type: redirect
         source: /achievements.html
         destination: /company
+      - type: redirect
+        source: /agentmesh-context.html
+        destination: /docs
+      - type: redirect
+        source: /agentmesh-orchestrate.html
+        destination: /docs
+      - type: redirect
+        source: /agentmesh-evaluate.html
+        destination: /docs
+      - type: redirect
+        source: /enterprise.html
+        destination: /contact
+      - type: redirect
+        source: /competitive-landscape.html
+        destination: /research
+      - type: redirect
+        source: /benchmarks.html
+        destination: /research
+      - type: redirect
+        source: /insights.html
+        destination: /research
+      - type: redirect
+        source: /product-directory.html
+        destination: /agentmesh
+      - type: redirect
+        source: /about-pavan-kumar-bn.html
+        destination: /company
+      - type: redirect
+        source: /foundation
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /education
+        destination: https://hflfoundation.in/education
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
