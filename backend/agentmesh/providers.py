@@ -162,13 +162,13 @@ class FallbackProvider:
                 item["state"] = state
 
     def public_status(self) -> list[dict[str, str]]:
+        for index in self._disabled:
+            self._set_state(self.providers[index].name, "disabled_after_auth_error")
         rows = [dict(item) for item in self.statuses]
         known = {item.get("name") for item in rows}
-        for provider in self.providers:
+        for index, provider in enumerate(self.providers):
             if provider.name not in known:
-                rows.append({"name": provider.name, "model": provider.model, "base_url": provider.base_url, "state": "disabled_after_auth_error" if self.providers.index(provider) in self._disabled else "ready"})
-            elif self.providers.index(provider) in self._disabled:
-                self._set_state(provider.name, "disabled_after_auth_error")
+                rows.append({"name": provider.name, "model": provider.model, "base_url": provider.base_url, "state": "disabled_after_auth_error" if index in self._disabled else "ready"})
         return rows
 
 
