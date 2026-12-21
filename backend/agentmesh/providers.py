@@ -149,7 +149,7 @@ class FallbackProvider:
                     self._logger.error("Provider %s disabled after authentication failure: %s", provider.name, str(exc))
                     self._logged.add(index)
                 self._set_state(provider.name, "disabled_after_auth_error")
-                last_error = exc
+                raise exc
             except (ProviderRateLimited, ProviderUnavailable, ProviderTimeout) as exc:
                 last_error = exc
         if last_error:
@@ -230,7 +230,7 @@ class LocalOpenAIProvider(OpenAICompatibleProvider):
 
 class ScriptedProvider:
     """Deterministic provider useful for tests, examples, and offline development."""
-    def __init__(self, responses: list[ChatResponse]) -> None:
+    def __init__(self, responses: list[ChatResponse | Exception]) -> None:
         self.responses = list(responses)
         self.calls = 0
 
@@ -239,4 +239,6 @@ class ScriptedProvider:
             raise RuntimeError("scripted provider exhausted")
         response = self.responses[self.calls]
         self.calls += 1
+        if isinstance(response, Exception):
+            raise response
         return response
