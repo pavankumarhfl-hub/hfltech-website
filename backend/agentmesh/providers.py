@@ -210,7 +210,7 @@ def build_provider_chain() -> FallbackProvider:
         base_url, usual_key, default_model = defaults or (supplied_url, "AGENTMESH_API_KEY", model)
         base_url = supplied_url or base_url
         key = os.getenv(f"AGENTMESH_API_KEY_{name.upper()}") or (os.getenv(usual_key) if usual_key else None)
-        if name == "custom":
+        if name in {"custom", "openai"}:
             key = key or os.getenv("AGENTMESH_API_KEY") or os.getenv("OPENAI_API_KEY")
         if name != "local" and not key:
             statuses.append({"name": name, "model": model or default_model, "base_url": base_url, "state": "skipped_no_key"})
