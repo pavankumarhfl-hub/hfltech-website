@@ -217,6 +217,120 @@ services:
       - type: redirect
         source: /education
         destination: https://hflfoundation.in/education
+      - type: redirect
+        source: /blog-ai-agent-architecture.html
+        destination: /research
+      - type: redirect
+        source: /blog-ai-agents.html
+        destination: /research
+      - type: redirect
+        source: /blog-ai-ml-project-portfolio-students.html
+        destination: /research
+      - type: redirect
+        source: /blog-ai-robotics-engineering-principles.html
+        destination: /research
+      - type: redirect
+        source: /blog-cybersecurity-basics.html
+        destination: /research
+      - type: redirect
+        source: /blog-cybersecurity-portfolio-projects-students.html
+        destination: /research
+      - type: redirect
+        source: /blog-engineering-internships-student-guide.html
+        destination: /research
+      - type: redirect
+        source: /blog-ground-stations-telemetry.html
+        destination: /research
+      - type: redirect
+        source: /blog-hfl-astra-engineering-roadmap.html
+        destination: /research
+      - type: redirect
+        source: /blog-hfl-astra-explained.html
+        destination: /research
+      - type: redirect
+        source: /blog-hfl-astra-space-roadmap.html
+        destination: /research
+      - type: redirect
+        source: /blog-hfl-careers-how-to-apply.html
+        destination: /research
+      - type: redirect
+        source: /blog-hfl-careers-technical-portfolio.html
+        destination: /research
+      - type: redirect
+        source: /blog-indian-private-space-sector-explained.html
+        destination: /research
+      - type: redirect
+        source: /blog-rocket-guidance-navigation-control.html
+        destination: /research
+      - type: redirect
+        source: /blog-rocket-launch-sequence-explained.html
+        destination: /research
+      - type: redirect
+        source: /blog-rocket-reusability-explained.html
+        destination: /research
+      - type: redirect
+        source: /blog-rocket-systems-engineering.html
+        destination: /research
+      - type: redirect
+        source: /blog-rocket-vs-satellite-space-systems.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-bus-vs-payload.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-communications-basics.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-data-agriculture-disaster-management.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-data-earth-observation-india.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-design-requirements-verification.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-mission-basics.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-orbit-types-explained.html
+        destination: /research
+      - type: redirect
+        source: /blog-satellite-power-systems.html
+        destination: /research
+      - type: redirect
+        source: /blog-space-mission-software-telemetry.html
+        destination: /research
+      - type: redirect
+        source: /blog-space-technology-careers-students-india.html
+        destination: /research
+      - type: redirect
+        source: /blog-space-technology-roadmap-stages.html
+        destination: /research
+      - type: redirect
+        source: /astra-launch-systems.html
+        destination: /research
+      - type: redirect
+        source: /astra-mission-software.html
+        destination: /research
+      - type: redirect
+        source: /astra-satellite-systems.html
+        destination: /research
+      - type: redirect
+        source: /robotics.html
+        destination: /research
+      - type: redirect
+        source: /cyber.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /ecosystem.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /education.html
+        destination: https://hflfoundation.in/education
+      - type: redirect
+        source: /volunteer.html
+        destination: https://hflfoundation.in/volunteer
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
