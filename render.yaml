@@ -331,6 +331,21 @@ services:
       - type: redirect
         source: /volunteer.html
         destination: https://hflfoundation.in/volunteer
+      - type: redirect
+        source: /company-directory.html
+        destination: /company
+      - type: redirect
+        source: /ecosystem-directory.html
+        destination: https://hflfoundation.in/
+      - type: redirect
+        source: /trust-directory.html
+        destination: /engineering
+      - type: redirect
+        source: /volunteer-verification.html
+        destination: https://hflfoundation.in/volunteer
+      - type: redirect
+        source: /indias-first-super-intelligent-system.html
+        destination: /research
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
