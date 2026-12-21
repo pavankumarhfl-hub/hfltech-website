@@ -58,14 +58,14 @@ export async function registerBilling(app, { pool, authUser }) {
     );
   `);
 
-  async function activateOrder(razorpayOrderId, paymentId) {
+  async function activateOrder(razorpayOrderId, paymentId, paymentAmount, paymentCurrency) {
     const client = await pool.connect();
     try {
       await client.query("BEGIN");
       const found = await client.query("SELECT * FROM agentmesh_orders WHERE razorpay_order_id=$1 FOR UPDATE", [razorpayOrderId]);
       if (!found.rowCount) { await client.query("ROLLBACK"); return false; }
       const order = found.rows[0];
-      if (order.status === "paid") { await client.query("COMMIT"); return true; }
+      if (order.amount_paise !== paymentAmount || order.currency !== paymentCurrency) { await client.query("ROLLBACK"); return false; }\n      if (order.status === "paid") { await client.query("COMMIT"); return true; }
       await client.query("UPDATE agentmesh_orders SET status='paid',razorpay_payment_id=$2,paid_at=NOW() WHERE id=$1", [order.id, paymentId]);
       const current = await client.query("SELECT id,ends_at FROM agentmesh_subscriptions WHERE user_id=$1 AND status='active' AND ends_at>NOW() ORDER BY ends_at DESC LIMIT 1 FOR UPDATE", [order.user_id]);
       const start = current.rowCount ? current.rows[0].ends_at : new Date();
@@ -125,8 +125,8 @@ export async function registerBilling(app, { pool, authUser }) {
       const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ":" + process.env.RAZORPAY_KEY_SECRET).toString("base64");
       const check = await fetch("https://api.razorpay.com/v1/payments/" + encodeURIComponent(paymentId), { headers: { Authorization: "Basic " + auth } });
       const payment = await check.json().catch(() => ({}));
-      if (!check.ok || payment.order_id !== orderId || payment.status !== "captured" || payment.currency !== "INR") return res.status(409).json({ error: "Payment is not captured yet. Access will activate after provider confirmation." });
-      await activateOrder(orderId, paymentId);
+      if (!check.ok || payment.order_id !== orderId || payment.status !== "captured" || payment.currency !== "INR" || payment.amount !== (await pool.query("SELECT amount_paise FROM agentmesh_orders WHERE razorpay_order_id=$1",[orderId])).rows[0]?.amount_paise) return res.status(409).json({ error: "Payment is not captured yet. Access will activate after provider confirmation." });
+      await activateOrder(orderId, paymentId, payment.amount, payment.currency);
       res.json({ ok: true, status: "active" });
     } catch (error) {
       console.error("AgentMesh payment verification failed:", error.message);
