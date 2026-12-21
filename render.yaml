@@ -41,27 +41,3 @@ services:
         source: /privacy
         destination: /privacy-policy/
         status: 301
-
-  - type: web
-    name: agentmesh-hfltech-api
-    runtime: python
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn agentmesh.web_api:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    autoDeploy: true
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
-      - key: AGENTMESH_PROVIDERS
-        value: "groq:openai/gpt-oss-120b:https://api.groq.com/openai/v1,openrouter:qwen/qwen3.8-27b:free:https://openrouter.ai/api/v1"
-      - key: AGENTMESH_API_KEY_GROQ
-        sync: false
-      - key: AGENTMESH_API_KEY_OPENROUTER
-        sync: false
-      - key: AGENTMESH_MODEL_TIMEOUT
-        value: "120"
-      - key: AGENTMESH_ALLOWED_ORIGINS
-        value: "https://hfltech.in,https://www.hfltech.in"
-      - key: AGENTMESH_RATE_LIMIT
-        value: "20"
