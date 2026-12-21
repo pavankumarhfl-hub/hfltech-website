@@ -344,14 +344,14 @@ def contact(payload: ContactRequest, request: Request) -> dict[str, Any]:
     if not payload.agree:
         raise HTTPException(status_code=400, detail="Privacy and Terms consent is required.")
     email = _normalize_email(payload.email)
-    to_email = os.getenv("CONTACT_TO_EMAIL", "HFLFOUNDER@GMAIL.COM").strip()
+    to_email = os.getenv("CONTACT_TO_EMAIL", "contact@hfltech.in").strip()
     smtp_host = os.getenv("SMTP_HOST", "").strip()
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_password = os.getenv("SMTP_PASSWORD", "")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     from_email = os.getenv("SMTP_FROM_EMAIL", smtp_user or to_email).strip()
     if not smtp_host or not smtp_user or not smtp_password:
-        raise HTTPException(status_code=503, detail="Contact delivery is not configured yet. Please email HFLFOUNDER@GMAIL.COM directly.")
+        raise HTTPException(status_code=503, detail="Contact delivery is not configured yet. Please email contact@hfltech.in directly.")
     msg = EmailMessage()
     msg["Subject"] = f"HFL Tech contact · {payload.topic}"
     msg["From"] = from_email
@@ -364,7 +364,7 @@ def contact(payload: ContactRequest, request: Request) -> dict[str, Any]:
             server.login(smtp_user, smtp_password)
             server.send_message(msg)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail="The message could not be delivered right now. Please email HFLFOUNDER@GMAIL.COM directly.") from exc
+        raise HTTPException(status_code=502, detail="The message could not be delivered right now. Please email contact@hfltech.in directly.") from exc
     return {"accepted": True}
 
 
