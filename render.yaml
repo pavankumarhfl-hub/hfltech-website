@@ -298,22 +298,22 @@ services:
         destination: /404
       - type: rewrite
         source: /agentmesh
-        destination: /agentmesh-v2.html
+        destination: /agentmesh-linear.html
       - type: rewrite
         source: /pricing
-        destination: /pricing-v2.html
+        destination: /pricing-linear.html
       - type: rewrite
         source: /services
         destination: /services.html
       - type: rewrite
         source: /engineering
-        destination: /engineering-v2.html
+        destination: /engineering-linear.html
       - type: rewrite
         source: /docs
-        destination: /docs-v2.html
+        destination: /docs-linear.html
       - type: rewrite
         source: /research
-        destination: /research-v2.html
+        destination: /research-linear.html
       - type: rewrite
         source: /company
         destination: /company-v2.html
