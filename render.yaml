@@ -326,6 +326,9 @@ services:
       - type: redirect
         source: /legal/cookies.html
         destination: /cookies
+      - type: redirect
+        source: /admin.html
+        destination: /404
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
