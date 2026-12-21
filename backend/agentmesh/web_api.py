@@ -66,7 +66,7 @@ def providers_status() -> list[dict[str, str]]:
         if not match:
             continue
         name, model, base_url = match.groups()
-        key = os.getenv(f"AGENTMESH_API_KEY_{name.upper()}") or os.getenv(usual_keys.get(name, "AGENTMESH_API_KEY"), "")
+        key = os.getenv(f"AGENTMESH_API_KEY_{name.upper()}") or os.getenv(usual_keys.get(name, "AGENTMESH_API_KEY"), "") or (os.getenv("AGENTMESH_API_KEY", "") if name == "openai" else "")
         rows.append({"name": name, "model": model, "base_url": base_url.rstrip("/"), "state": "ready" if key or name == "local" else "skipped_no_key"})
     return rows
 
