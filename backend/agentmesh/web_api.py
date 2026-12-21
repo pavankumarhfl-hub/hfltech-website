@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 from .memory import InMemoryMemory
 from .policy import DenyAllPolicy
-from .providers import OpenAICompatibleProvider
+from .providers import FallbackProvider, build_provider_chain
 from .runtime import Agent, AgentConfig
 from .tools import ToolRegistry
 
@@ -51,6 +51,26 @@ def api_root() -> dict[str, Any]:
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
+
+@app.get("/v1/providers")
+def providers_status() -> list[dict[str, str]]:
+    if _provider_chain_instance is not None:
+        return _provider_chain_instance.public_status()
+    rows: list[dict[str, str]] = []
+    raw = os.getenv("AGENTMESH_PROVIDERS", "").strip()
+    if not raw:
+        raw = f"openai:{MODEL}:{BASE_URL}"
+    usual_keys = {"groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY", "cerebras": "CEREBRAS_API_KEY", "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
+    for entry in raw.split(","):
+        match = re.fullmatch(r"([^:,\s]+):(.+):(https?://.+)", entry.strip())
+        if not match:
+            continue
+        name, model, base_url = match.groups()
+        key = os.getenv(f"AGENTMESH_API_KEY_{name.upper()}") or os.getenv(usual_keys.get(name, "AGENTMESH_API_KEY"), "") or (os.getenv("AGENTMESH_API_KEY", "") if name == "openai" else "")
+        rows.append({"name": name, "model": model, "base_url": base_url.rstrip("/"), "state": "ready" if key or name == "local" else "skipped_no_key"})
+    return rows
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -73,6 +93,8 @@ async def security_headers(request: Request, call_next):
 
 _sessions: dict[str, InMemoryMemory] = {}
 _sessions_lock = Lock()
+_provider_chain_instance: FallbackProvider | None = None
+_provider_chain_lock = Lock()
 _rate: dict[str, deque[float]] = {}
 _rate_lock = Lock()
 
@@ -140,17 +162,19 @@ def _memory(session_id: str) -> InMemoryMemory:
         return _sessions.setdefault(session_id, InMemoryMemory())
 
 
+def _get_provider_chain() -> FallbackProvider:
+    global _provider_chain_instance
+    with _provider_chain_lock:
+        if _provider_chain_instance is None:
+            _provider_chain_instance = build_provider_chain()
+        return _provider_chain_instance
+
+
 def _agent(session_id: str) -> Agent:
-    api_key = os.getenv("OPENAI_API_KEY") or os.getenv("AGENTMESH_API_KEY")
-    if not api_key and "api.openai.com" in BASE_URL:
-        raise HTTPException(status_code=503, detail="AgentMesh model provider is not configured.")
-    provider = OpenAICompatibleProvider(
-        MODEL,
-        BASE_URL,
-        api_key=api_key,
-        timeout=float(os.getenv("AGENTMESH_MODEL_TIMEOUT", "120")),
-        require_key="api.openai.com" in BASE_URL,
-    )
+    try:
+        provider = _get_provider_chain()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
     return Agent(
         provider,
         ToolRegistry(),
