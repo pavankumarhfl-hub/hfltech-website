@@ -31,215 +31,159 @@ services:
       - type: redirect
         source: /education.html
         destination: https://hflfoundation.in/education
-        status: 301
       - type: redirect
         source: /volunteer.html
         destination: https://hflfoundation.in/volunteer
-        status: 301
-      - type: redirect
-        source: /cyber.html
-        destination: https://hflfoundation.in/
-        status: 301
-      - type: redirect
-        source: /ecosystem.html
-        destination: https://hflfoundation.in/
-        status: 301
-      - type: redirect
-        source: /blog-hfl-ecosystem.html
-        destination: https://hflfoundation.in/
-        status: 301
-      - type: redirect
-        source: /astra-internships.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /robotics.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /hfl-astra-space-technologies.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /astra-satellite-systems.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /astra-launch-systems.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /astra-mission-software.html
-        destination: /404
-        status: 410
-      - type: redirect
-        source: /foundation.html
-        destination: https://hflfoundation.in/
-        status: 301
-      - type: redirect
-        source: /agentmesh.html
-        destination: /agentmesh
-        status: 301
-      - type: redirect
-        source: /pricing.html
-        destination: /pricing
-        status: 301
-      - type: redirect
-        source: /solutions.html
-        destination: /services
-        status: 301
-      - type: redirect
-        source: /technology.html
-        destination: /engineering
-        status: 301
-      - type: redirect
-        source: /engineering.html
-        destination: /engineering
-        status: 301
-      - type: redirect
-        source: /docs.html
-        destination: /docs
-        status: 301
-      - type: redirect
-        source: /documentation.html
-        destination: /docs
-        status: 301
-      - type: redirect
-        source: /developers.html
-        destination: /docs
-        status: 301
-      - type: redirect
-        source: /evidence.html
-        destination: /agentmesh/runtime
-        status: 301
-      - type: redirect
-        source: /agentmesh-control.html
-        destination: /agentmesh
-        status: 301
-      - type: redirect
-        source: /research.html
-        destination: /research
-        status: 301
-      - type: redirect
-        source: /projects.html
-        destination: /research
-        status: 301
-      - type: redirect
-        source: /flux-ai.html
-        destination: /research
-        status: 301
-      - type: redirect
-        source: /roadmap.html
-        destination: /research
-        status: 301
-      - type: redirect
-        source: /company.html
-        destination: /company
-        status: 301
-      - type: redirect
-        source: /founder.html
-        destination: /company
-        status: 301
-      - type: redirect
-        source: /contact.html
-        destination: /contact
-        status: 301
-      - type: redirect
-        source: /privacy.html
-        destination: /privacy
-        status: 301
-      - type: redirect
-        source: /terms.html
-        destination: /terms
-        status: 301
-      - type: redirect
-        source: /cookies.html
-        destination: /cookies
-        status: 301
-      - type: redirect
-        source: /refund-policy.html
-        destination: /refund-policy
-        status: 301
-      - type: redirect
-        source: /privacy-policy/
-        destination: /privacy
-        status: 301
-      - type: redirect
-        source: /privacy-policy.html
-        destination: /privacy
-        status: 301
       - type: redirect
         source: /volunteer
         destination: https://hflfoundation.in/volunteer
-        status: 301
       - type: redirect
-        source: /blog.html
-        destination: /research
-        status: 301
+        source: /cyber.html
+        destination: https://hflfoundation.in/
       - type: redirect
-        source: /blog-agentmesh.html
-        destination: /research
-        status: 301
+        source: /ecosystem.html
+        destination: https://hflfoundation.in/
       - type: redirect
-        source: /blog-ai-agents.html
-        destination: /research
-        status: 301
+        source: /blog-hfl-ecosystem.html
+        destination: https://hflfoundation.in/
       - type: redirect
-        source: /careers.html
-        destination: /company
-        status: 301
-      - type: redirect
-        source: /internships.html
-        destination: /company
-        status: 301
-      - type: redirect
-        source: /press.html
-        destination: /contact
-        status: 301
-      - type: redirect
-        source: /investors.html
-        destination: /contact
-        status: 301
-      - type: redirect
-        source: /trust-center.html
-        destination: /engineering
-        status: 301
-      - type: redirect
-        source: /security.html
-        destination: /engineering
-        status: 301
-      - type: redirect
-        source: /changelog.html
-        destination: /agentmesh
-        status: 301
-      - type: redirect
-        source: /status.html
-        destination: /agentmesh
-        status: 301
-      - type: redirect
-        source: /now.html
-        destination: /company
-        status: 301
-      - type: redirect
-        source: /achievements.html
-        destination: /company
-        status: 301
+        source: /foundation.html
+        destination: https://hflfoundation.in/
       - type: redirect
         source: /community.html
         destination: https://hflfoundation.in/
-        status: 301
+      - type: redirect
+        source: /astra-internships.html
+        destination: /404
       - type: redirect
         source: /astra-careers.html
         destination: /404
-        status: 410
       - type: redirect
-        source: /hfl-astra-space-technologies.html
+        source: /robotics.html
         destination: /404
-        status: 410
       - type: redirect
         source: /robotics
         destination: /404
-        status: 410
+      - type: redirect
+        source: /hfl-astra-space-technologies.html
+        destination: /404
+      - type: redirect
+        source: /astra-satellite-systems.html
+        destination: /404
+      - type: redirect
+        source: /astra-launch-systems.html
+        destination: /404
+      - type: redirect
+        source: /astra-mission-software.html
+        destination: /404
+      - type: redirect
+        source: /agentmesh.html
+        destination: /agentmesh
+      - type: redirect
+        source: /pricing.html
+        destination: /pricing
+      - type: redirect
+        source: /solutions.html
+        destination: /services
+      - type: redirect
+        source: /technology.html
+        destination: /engineering
+      - type: redirect
+        source: /engineering.html
+        destination: /engineering
+      - type: redirect
+        source: /docs.html
+        destination: /docs
+      - type: redirect
+        source: /documentation.html
+        destination: /docs
+      - type: redirect
+        source: /developers.html
+        destination: /docs
+      - type: redirect
+        source: /evidence.html
+        destination: /agentmesh/runtime
+      - type: redirect
+        source: /agentmesh-control.html
+        destination: /agentmesh
+      - type: redirect
+        source: /research.html
+        destination: /research
+      - type: redirect
+        source: /projects.html
+        destination: /research
+      - type: redirect
+        source: /flux-ai.html
+        destination: /research
+      - type: redirect
+        source: /roadmap.html
+        destination: /research
+      - type: redirect
+        source: /company.html
+        destination: /company
+      - type: redirect
+        source: /founder.html
+        destination: /company
+      - type: redirect
+        source: /contact.html
+        destination: /contact
+      - type: redirect
+        source: /privacy.html
+        destination: /privacy
+      - type: redirect
+        source: /privacy-policy.html
+        destination: /privacy
+      - type: redirect
+        source: /privacy-policy/
+        destination: /privacy
+      - type: redirect
+        source: /terms.html
+        destination: /terms
+      - type: redirect
+        source: /cookies.html
+        destination: /cookies
+      - type: redirect
+        source: /refund-policy.html
+        destination: /refund-policy
+      - type: redirect
+        source: /blog.html
+        destination: /research
+      - type: redirect
+        source: /blog-agentmesh.html
+        destination: /research
+      - type: redirect
+        source: /blog-ai-agents.html
+        destination: /research
+      - type: redirect
+        source: /careers.html
+        destination: /company
+      - type: redirect
+        source: /internships.html
+        destination: /company
+      - type: redirect
+        source: /press.html
+        destination: /contact
+      - type: redirect
+        source: /investors.html
+        destination: /contact
+      - type: redirect
+        source: /trust-center.html
+        destination: /engineering
+      - type: redirect
+        source: /security.html
+        destination: /engineering
+      - type: redirect
+        source: /changelog.html
+        destination: /agentmesh
+      - type: redirect
+        source: /status.html
+        destination: /agentmesh
+      - type: redirect
+        source: /now.html
+        destination: /company
+      - type: redirect
+        source: /achievements.html
+        destination: /company
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-v2.html
