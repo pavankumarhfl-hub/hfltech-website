@@ -29,32 +29,8 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
-        source: /agentmesh
-        status: 301
-        destination: /product
-      - type: redirect
         source: /docs.html
         destination: /docs
-      - type: redirect
-        source: /services
-        status: 301
-        destination: /product
-      - type: redirect
-        source: /engineering
-        status: 301
-        destination: /product#technical-approach
-      - type: redirect
-        source: /research
-        status: 301
-        destination: /journal
-      - type: redirect
-        source: /privacy
-        status: 301
-        destination: /legal/privacy
-      - type: redirect
-        source: /terms
-        status: 301
-        destination: /legal/terms
       - type: redirect
         source: /careers.html
         status: 301
@@ -372,6 +348,22 @@ services:
         source: /ecosystem
         status: 301
         destination: https://hflfoundation.in/
+      - type: redirect
+        source: /product
+        status: 301
+        destination: /agentmesh
+      - type: redirect
+        source: /journal
+        status: 301
+        destination: /research
+      - type: redirect
+        source: /legal/privacy
+        status: 301
+        destination: /privacy
+      - type: redirect
+        source: /legal/terms
+        status: 301
+        destination: /terms
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-linear.html
