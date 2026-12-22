@@ -29,8 +29,13 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
+        source: /agentmesh
+        status: 301
+        destination: /product
+      - type: redirect
         source: /agentmesh.html
-        destination: /agentmesh
+        status: 301
+        destination: /product
       - type: redirect
         source: /pricing.html
         destination: /pricing
@@ -48,7 +53,32 @@ services:
         destination: /research
       - type: redirect
         source: /contact.html
+        status: 301
         destination: /contact
+      - type: redirect
+        source: /services
+        status: 301
+        destination: /product
+      - type: redirect
+        source: /engineering
+        status: 301
+        destination: /product#technical-approach
+      - type: redirect
+        source: /research
+        status: 301
+        destination: /journal
+      - type: redirect
+        source: /privacy
+        status: 301
+        destination: /legal/privacy
+      - type: redirect
+        source: /terms
+        status: 301
+        destination: /legal/terms
+      - type: redirect
+        source: /careers.html
+        status: 301
+        destination: /careers
       - type: redirect
         source: /education.html
         status: 301
@@ -88,8 +118,17 @@ services:
         source: /robotics.html
         destination: /404
       - type: redirect
-        source: /robotics
-        destination: /404
+        source: /robotics.html
+        status: 301
+        destination: /robotics
+      - type: redirect
+        source: /hfl-astra
+        status: 301
+        destination: /astra
+      - type: redirect
+        source: /astra.html
+        status: 301
+        destination: /astra
       - type: redirect
         source: /hfl-astra-space-technologies.html
         destination: /404
