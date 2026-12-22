@@ -37,20 +37,8 @@ services:
         status: 301
         destination: /product
       - type: redirect
-        source: /pricing.html
-        destination: /pricing
-      - type: redirect
-        source: /documentation.html
-        destination: /docs
-      - type: redirect
         source: /docs.html
         destination: /docs
-      - type: redirect
-        source: /engineering.html
-        destination: /engineering
-      - type: redirect
-        source: /research.html
-        destination: /research
       - type: redirect
         source: /contact.html
         status: 301
@@ -110,9 +98,11 @@ services:
         destination: https://hflfoundation.in/
       - type: redirect
         source: /astra-internships.html
+        status: 410
         destination: /404
       - type: redirect
         source: /astra-careers.html
+        status: 410
         destination: /404
       - type: redirect
         source: /robotics.html
