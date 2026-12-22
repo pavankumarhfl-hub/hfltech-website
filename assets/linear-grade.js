@@ -1,7 +1,17 @@
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 function nav(){const b=$(".navtoggle"),n=$(".navlinks");if(b&&n)b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o))})}
-function reveal(){const els=$$(".section,.card,.hero .shell");if(!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("visible"));return}const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("visible");io.unobserve(x.target)}}),{threshold:.08});els.forEach(e=>{e.setAttribute("data-reveal","");io.observe(e)})}
+function reveal(){
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const els=$$("main .section,main .card,main .hero .shell,main .prose > h2,main .faq details");
+ if(reduced||!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("hfl-revealed"));return}
+ els.forEach((e,i)=>{e.classList.add("hfl-reveal");if(e.classList.contains("card"))e.style.setProperty("--hfl-reveal-delay",Math.min(i%4,3)*65+"ms")});
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("hfl-revealed");io.unobserve(entry.target)}}),{threshold:.09,rootMargin:"0px 0px -35px 0px"});
+ els.forEach(e=>io.observe(e));
+ const bar=document.createElement("div");bar.className="hfl-scroll-progress";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+ let ticking=false;const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform="scaleX("+ (max>0?Math.min(1,window.scrollY/max):0)+")";ticking=false};
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});update();
+}
 function glow(){$$(".card,.bento-card").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)+"px");c.style.setProperty("--y",(e.clientY-r.top)+"px");c.style.setProperty("--glow","1")});c.addEventListener("pointerleave",()=>c.style.setProperty("--glow","0"))})}
 function workspace(){const state=$("#gate-state"),log=$("#audit-log"),buttons=$$("[data-gate]");if(!state||!log)return;buttons.forEach(b=>b.addEventListener("click",()=>{const action=b.dataset.gate,stamp=new Date().toISOString();state.textContent=action==="approve"?"APPROVED · simulated decision": "BLOCKED · simulated decision";state.style.color=action==="approve"?"#6ee7b7":"#fca5a5";log.textContent=JSON.stringify({event:"human_gate_decision",tool:"send_email",decision:action,simulated:true,timestamp:stamp},null,2)}))}
 const policies={search:{tool:"search",risk:"low",decision:"allow",approval_required:false,reason:"Read-only retrieval is permitted within the configured source scope."},send_email:{tool:"send_email",risk:"medium",decision:"review",approval_required:true,reason:"External communication pauses until a person approves the exact action."},delete_records:{tool:"delete_records",risk:"high",decision:"block",approval_required:false,reason:"Destructive writes are blocked by the reference policy."}};
