@@ -77,8 +77,8 @@ services:
         destination: https://hflfoundation.in/
       - type: redirect
         source: /ecosystem.html
-        status: 410
-        destination: /404
+        status: 301
+        destination: https://hflfoundation.in/
       - type: redirect
         source: /blog-hfl-ecosystem.html
         status: 301
