@@ -33,16 +33,8 @@ services:
         status: 301
         destination: /product
       - type: redirect
-        source: /agentmesh.html
-        status: 301
-        destination: /product
-      - type: redirect
         source: /docs.html
         destination: /docs
-      - type: redirect
-        source: /contact.html
-        status: 301
-        destination: /contact
       - type: redirect
         source: /services
         status: 301
@@ -77,6 +69,7 @@ services:
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /volunteer
+        status: 301
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /cyber.html
@@ -84,17 +77,19 @@ services:
         destination: https://hflfoundation.in/
       - type: redirect
         source: /ecosystem.html
-        status: 301
-        destination: https://hflfoundation.in/
+        status: 410
+        destination: /404
       - type: redirect
         source: /blog-hfl-ecosystem.html
         status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /foundation.html
+        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /community.html
+        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /astra-internships.html
@@ -106,30 +101,35 @@ services:
         destination: /404
       - type: redirect
         source: /robotics.html
+        status: 410
         destination: /404
       - type: redirect
         source: /robotics.html
-        status: 301
-        destination: /robotics
+        status: 410
+        destination: /404
       - type: redirect
         source: /hfl-astra
-        status: 301
-        destination: /astra
+        status: 410
+        destination: /404
       - type: redirect
         source: /astra.html
-        status: 301
-        destination: /astra
+        status: 410
+        destination: /404
       - type: redirect
         source: /hfl-astra-space-technologies.html
+        status: 410
         destination: /404
       - type: redirect
         source: /astra-satellite-systems.html
+        status: 410
         destination: /404
       - type: redirect
         source: /astra-launch-systems.html
+        status: 410
         destination: /404
       - type: redirect
         source: /astra-mission-software.html
+        status: 410
         destination: /404
       - type: redirect
         source: /solutions.html
@@ -237,9 +237,11 @@ services:
         destination: /company
       - type: redirect
         source: /foundation
+        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /education
+        status: 301
         destination: https://hflfoundation.in/education
       - type: redirect
         source: /blog-ai-agent-architecture.html
@@ -333,12 +335,14 @@ services:
         destination: /company
       - type: redirect
         source: /ecosystem-directory.html
+        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /trust-directory.html
         destination: /engineering
       - type: redirect
         source: /volunteer-verification.html
+        status: 301
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /indias-first-super-intelligent-system.html
@@ -356,6 +360,18 @@ services:
       - type: redirect
         source: /admin.html
         destination: /404
+      - type: redirect
+        source: /robotics
+        status: 410
+        destination: /404
+      - type: redirect
+        source: /astra
+        status: 410
+        destination: /404
+      - type: redirect
+        source: /ecosystem
+        status: 301
+        destination: https://hflfoundation.in/
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh-linear.html
