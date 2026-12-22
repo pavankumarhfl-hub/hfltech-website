@@ -344,14 +344,14 @@ def contact(payload: ContactRequest, request: Request) -> dict[str, Any]:
     if not payload.agree:
         raise HTTPException(status_code=400, detail="Privacy and Terms consent is required.")
     email = _normalize_email(payload.email)
-    to_email = os.getenv("CONTACT_TO_EMAIL", "contact@hfltech.in").strip()
+    to_email = os.getenv("CONTACT_TO_EMAIL", "hflfounder@gmail.com").strip()
     smtp_host = os.getenv("SMTP_HOST", "").strip()
     smtp_user = os.getenv("SMTP_USER", "").strip()
     smtp_password = os.getenv("SMTP_PASSWORD", "")
     smtp_port = int(os.getenv("SMTP_PORT", "587"))
     from_email = os.getenv("SMTP_FROM_EMAIL", smtp_user or to_email).strip()
     if not smtp_host or not smtp_user or not smtp_password:
-        raise HTTPException(status_code=503, detail="Contact delivery is not configured yet. Please email contact@hfltech.in directly.")
+        raise HTTPException(status_code=503, detail="Contact delivery is not configured yet. Please email hflfounder@gmail.com directly.")
     msg = EmailMessage()
     msg["Subject"] = f"HFL Tech contact · {payload.topic}"
     msg["From"] = from_email
