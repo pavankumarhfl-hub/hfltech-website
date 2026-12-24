@@ -2,8 +2,15 @@ services:
   - type: web
     name: hfltech
     runtime: static
+    branch: hfltech-2-0-commercial-foundation
+    autoDeploy: true
     buildCommand: "node scripts/build-platform-config.mjs"
     staticPublishPath: .
+    envVars:
+      - key: POSTHOG_PROJECT_TOKEN
+        sync: false
+      - key: HFL_EMAIL_SIGNUP_NO_CONFIRM
+        value: "false"
     pullRequestPreviewsEnabled: false
     headers:
       - path: /*
@@ -334,6 +341,9 @@ services:
       - type: redirect
         source: /admin.html
         destination: /404
+      - type: rewrite
+        source: /auth/callback
+        destination: /auth.html
       - type: rewrite
         source: /login
         destination: /auth.html
