@@ -13,14 +13,14 @@ if (!config) throw new Error("EDITORIAL_BRAND must be hfl_tech or hfl_foundation
 if (!supabaseUrl || !publicKey) throw new Error("Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Render build environment.");
 
 const headers = { apikey: publicKey };
-const articlesUrl = new URL("/rest/v1/editorial_articles", supabaseUrl);
+const articlesUrl = new URL("/rest/v1/published_editorial_articles", supabaseUrl);
 Object.entries({select:"id,title,slug,excerpt,content_markdown,seo_title,meta_description,focus_keyword,published_at,canonical_url,metadata",brand:"eq."+brand,status:"eq.published",order:"published_at.desc"}).forEach(([k,v]) => articlesUrl.searchParams.set(k,v));
 const response = await fetch(articlesUrl, { headers });
 if (!response.ok) throw new Error("Editorial content fetch failed: " + response.status + " " + (await response.text()).slice(0, 500));
 const articles = await response.json();
 const sourceMap = new Map();
 if (articles.length) {
-  const sourceUrl = new URL("/rest/v1/editorial_sources", supabaseUrl);
+  const sourceUrl = new URL("/rest/v1/published_editorial_sources", supabaseUrl);
   sourceUrl.searchParams.set("select","article_id,url,title,publisher,source_type");
   sourceUrl.searchParams.set("article_id","in.(" + articles.map(a => a.id).join(",") + ")");
   const sourceResponse = await fetch(sourceUrl,{headers});
