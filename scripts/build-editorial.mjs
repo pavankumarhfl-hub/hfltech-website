@@ -82,7 +82,7 @@ const cleanHead = headMatch[1]
   .replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/gi, "");
 
 function headFor(article, canonicalOverride) {
-  const url = canonicalOverride || article.canonical_url || config.host + "/" + config.folder + "/" + article.slug + "/index.html";
+  const url = canonicalOverride || article.canonical_url || config.host + "/" + config.folder + "/" + article.slug;
   const title = article.seo_title || article.title;
   const description = article.meta_description || article.excerpt;
   const tags = Array.isArray(article.metadata?.tags) ? article.metadata.tags : [];
