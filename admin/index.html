@@ -15,11 +15,13 @@
 <section class="admin-intro"><span class="eyebrow">HFL TECH / INTERNAL PLATFORM</span><h1>Business operations, in one place.</h1><p class="lead">Secure workspace for sales, recruitment, projects and customer support.</p></section>
 <section id="auth-panel" class="admin-panel">
 <h2>Staff sign in</h2><p>Use your HFL Tech staff account.</p>
-<form id="login-form"><label>Email<input type="email" id="login-email" required autocomplete="username"></label><label>Password<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in ↗</button><p id="auth-status" class="field-status" aria-live="polite"></p></form>
+<form id="login-form"><label>Email<input type="email" id="login-email" required autocomplete="username"></label><label>Password<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in with email ↗</button><button class="btn secondary" id="admin-google" type="button">Continue with Google</button><p id="auth-status" class="field-status" aria-live="polite"></p></form>
 </section>
 <section id="workspace" hidden>
 <div class="admin-toolbar"><div><span class="eyebrow">WORKSPACE</span><h2 id="welcome-title">Overview</h2><p id="role-label" class="muted"></p></div><button id="signout" class="btn secondary">Sign out</button></div>
 <div id="kpi-grid" class="kpi-grid"></div>
+<section class="admin-panel" id="inbox-panel"><div class="panel-head"><h3>Unified inbox</h3><span class="muted">Every website enquiry and application · stored in HFL dashboard only</span></div><div id="inbox-table" class="table-wrap"></div></section>
+<section class="admin-panel analytics-panel"><div class="panel-head"><h3>Website analytics</h3><span class="muted">Traffic, pages, sessions and referrers</span></div><p>Live visitor analytics are collected through the HFL Tech analytics project after a visitor opts in. Open the analytics dashboard to inspect page views, sessions, traffic sources and device data.</p><a class="btn secondary" href="https://us.posthog.com/project/842063/dashboard/2553324" target="_blank" rel="noopener">Open HFL Tech analytics ↗</a></section>
 <div class="admin-grid">
 <section class="admin-panel" id="leads-panel"><div class="panel-head"><h3>Recent enquiries</h3><span class="muted">Sales pipeline</span></div><div id="leads-table" class="table-wrap"></div></section>
 <section class="admin-panel" id="applications-panel"><div class="panel-head"><h3>Recent applications</h3><span class="muted">HFL Tech & Astra</span></div><div id="applications-table" class="table-wrap"></div></section>
