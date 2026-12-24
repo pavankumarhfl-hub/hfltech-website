@@ -200,8 +200,10 @@ function normalize(html, relative) {
   const imageAlt = "";
   html = html.replace(/<\/head>/i, schemaTag + imageAlt + "</head>");
   html = html.replace(/©\s*\d{4}\s+HFL Tech\. All rights reserved\./gi, "© 2026 HFL Tech. All rights reserved.");
-  if (/<footer\b/i.test(html) && !html.includes("hfl-entity-footer")) {
-    html = html.replace(/<\/footer>/i, footerBlock + "</footer>");
+  if (html.includes('class="hfl-entity-footer"')) {
+    html = html.replace(/<div class="hfl-entity-footer"[\\s\\S]*?<\\/div>/i, footerBlock);
+  } else if (/<footer\\b/i.test(html)) {
+    html = html.replace(/<\\/footer>/i, footerBlock + "</footer>");
   }
   return html;
 }
