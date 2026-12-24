@@ -57,7 +57,7 @@
     addMessage("user", message);
     input.value = "";
     setBusy(true);
-    status.textContent = "Agent Mesh is preparing a response…";
+    status.textContent = "AgentMesh is preparing a response…";
     try {
       const response = await fetch(API + "/v1/chat", {
         method: "POST",
@@ -74,7 +74,7 @@
       addMessage("assistant", result.content);
       status.textContent = "Response complete";
     } catch (error) {
-      addMessage("assistant", error.message || "Agent Mesh is temporarily unavailable.");
+      addMessage("assistant", error.message || "AgentMesh is temporarily unavailable.");
       status.textContent = "Request could not be completed";
     } finally {
       setBusy(false);
@@ -84,10 +84,10 @@
   reset.addEventListener("click", () => {
     messages.replaceChildren();
     newSession();
-    addMessage("assistant", "Hello. I'm Agent Mesh by HFL Tech. Ask me a question, or give me something to help you think through.");
+    addMessage("assistant", "Hello. I'm AgentMesh by HFL Tech. Ask me a question, or give me something to help you think through.");
     status.textContent = "New conversation";
     input.focus();
   });
-  addMessage("assistant", "Hello. I'm Agent Mesh by HFL Tech. Ask me a question, or give me something to help you think through.");
+  addMessage("assistant", "Hello. I'm AgentMesh by HFL Tech. Ask me a question, or give me something to help you think through.");
   checkProvider();
 })();
