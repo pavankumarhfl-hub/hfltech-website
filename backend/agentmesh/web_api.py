@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 from .memory import InMemoryMemory
 from .policy import DenyAllPolicy
-from .providers import FallbackProvider, build_provider_chain
+from .providers import (FallbackProvider, ProviderAuthError, ProviderError, ProviderRateLimited, ProviderTimeout, ProviderUnavailable, build_provider_chain)
 from .runtime import Agent, AgentConfig
 from .tools import ToolRegistry
 
@@ -376,7 +376,18 @@ def chat(payload: ChatRequest, request: Request) -> dict[str, Any]:
     client_id = request.client.host if request.client else "unknown"
     _check_rate_limit(client_id)
     session_id = request.headers.get("X-Session-ID") or uuid.uuid4().hex
-    result = _agent(session_id).run(payload.message)
+    try:
+        result = _agent(session_id).run(payload.message)
+    except ProviderAuthError:
+        raise HTTPException(status_code=502, detail="The configured AI provider rejected its API key. Check the provider credentials in the backend environment.") from None
+    except ProviderRateLimited:
+        raise HTTPException(status_code=429, detail="The AI provider rate limit has been reached. Please retry shortly.") from None
+    except ProviderTimeout:
+        raise HTTPException(status_code=504, detail="The AI provider timed out. Please retry.") from None
+    except ProviderUnavailable:
+        raise HTTPException(status_code=503, detail="No configured AI provider is currently available.") from None
+    except ProviderError:
+        raise HTTPException(status_code=502, detail="The AI provider could not complete this request.") from None
     return {"session_id": session_id, "run_id": result.run_id, "content": result.content, "steps": result.steps}
 
 
@@ -385,7 +396,18 @@ def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
     client_id = request.client.host if request.client else "unknown"
     _check_rate_limit(client_id)
     session_id = request.headers.get("X-Session-ID") or uuid.uuid4().hex
-    result = _agent(session_id).run(payload.message)
+    try:
+        result = _agent(session_id).run(payload.message)
+    except ProviderAuthError:
+        raise HTTPException(status_code=502, detail="The configured AI provider rejected its API key.") from None
+    except ProviderRateLimited:
+        raise HTTPException(status_code=429, detail="The AI provider rate limit has been reached.") from None
+    except ProviderTimeout:
+        raise HTTPException(status_code=504, detail="The AI provider timed out.") from None
+    except ProviderUnavailable:
+        raise HTTPException(status_code=503, detail="No configured AI provider is currently available.") from None
+    except ProviderError:
+        raise HTTPException(status_code=502, detail="The AI provider could not complete this request.") from None
 
     def events():
         chunk_size = 48
