@@ -153,6 +153,7 @@ function normalize(html, relative) {
   const existingTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "HFL Tech | Software Engineering & AI Systems";
   const existingDescription = getMeta(html, "description").replace(/&amp;/g, "&").replace(/&quot;/g, '"' ) || "HFL Tech builds software engineering and AI systems from Mysuru, Karnataka, India.";
   const selected = pageMetadata[pathname] || {};
+  const imageAltText = pathname.startsWith("/agentmesh") ? "AgentMesh by HFL Tech — AI agent orchestration and human approval controls" : "HFL Tech — AI systems and workflow automation software, Mysuru, Karnataka, India";
   const title = selected.title || existingTitle;
   const description = selected.description || existingDescription;
 
@@ -182,11 +183,11 @@ function normalize(html, relative) {
     "og:image:type": "image/svg+xml",
     "og:image:width": "1200",
     "og:image:height": "630",
-    "og:image:alt": "HFL Tech — AI systems and workflow automation software, Mysuru, Karnataka, India",
+    "og:image:alt": imageAltText,
     "twitter:title": title,
     "twitter:description": description,
     "twitter:image": ogImage,
-    "twitter:image:alt": "HFL Tech — AI systems and workflow automation software, Mysuru, Karnataka, India"
+    "twitter:image:alt": imageAltText
   };
   for (const [key, value] of Object.entries(common)) {
     const attr = key.startsWith("og:") ? "property" : "name";
