@@ -151,7 +151,7 @@ function normalize(html, relative) {
   const canonicalUrl = canonical.startsWith("http") ? canonical : "https://hfltech.in" + canonical;
   const pathname = new URL(canonicalUrl).pathname || "/";
   const existingTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "HFL Tech | Software Engineering & AI Systems";
-  const existingDescription = getMeta(html, "description") || "HFL Tech builds software engineering and AI systems from Mysuru, Karnataka, India.";
+  const existingDescription = getMeta(html, "description").replace(/&amp;/g, "&").replace(/&quot;/g, '"' ) || "HFL Tech builds software engineering and AI systems from Mysuru, Karnataka, India.";
   const selected = pageMetadata[pathname] || {};
   const title = selected.title || existingTitle;
   const description = selected.description || existingDescription;
@@ -179,6 +179,9 @@ function normalize(html, relative) {
     "og:description": description,
     "og:url": canonicalUrl,
     "og:image": ogImage,
+    "og:image:type": "image/svg+xml",
+    "og:image:width": "1200",
+    "og:image:height": "630",
     "og:image:alt": "HFL Tech — AI systems and workflow automation software, Mysuru, Karnataka, India",
     "twitter:title": title,
     "twitter:description": description,
