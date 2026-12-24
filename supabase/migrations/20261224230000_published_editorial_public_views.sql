@@ -1,5 +1,5 @@
 create or replace view public.published_editorial_articles with (security_barrier = true) as
-select id, title, slug, excerpt, content_markdown, seo_title, meta_description, focus_keyword, published_at, canonical_url, metadata
+select id, title, slug, excerpt, content_markdown, seo_title, meta_description, focus_keyword, published_at, canonical_url, metadata, brand, status
 from public.editorial_articles
 where status = 'published';
 
