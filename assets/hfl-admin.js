@@ -20,9 +20,9 @@ async function renderApplications(){
  const stages=["submitted","screening","shortlisted","interview","offer","hired","rejected","withdrawn"];
  const rows=[];
  for(const x of data){
-  const {data:files}=await client.from("application_files").select("object_path,original_filename").eq("application_id",x.id).limit(1);
+  const {data:files}=await client.from("application_files").select("object_path,original_filename,scan_status").eq("application_id",x.id).limit(1);
   let fileLabel="CV unavailable";
-  if(files?.[0]){const {data:signed}=await client.storage.from("candidate-resumes").createSignedUrl(files[0].object_path,60);if(signed?.signedUrl)fileLabel='<a href="'+escapeHtml(signed.signedUrl)+'" target="_blank" rel="noopener">View CV</a>';}
+  if(files?.[0]?.scan_status==="clean"){const {data:signed}=await client.storage.from("candidate-resumes").createSignedUrl(files[0].object_path,60);if(signed?.signedUrl)fileLabel='<a href="'+escapeHtml(signed.signedUrl)+'" target="_blank" rel="noopener">View CV</a>';}else if(files?.[0]){fileLabel="Pending security scan";}
   rows.push('<tr><td>'+escapeHtml(x.reference_code)+'</td><td>'+escapeHtml(x.full_name)+'<small><br>'+escapeHtml(x.initiative)+'</small></td><td>'+escapeHtml(x.application_track)+'</td><td>'+fileLabel+'</td><td><select class="status-select" data-app="'+x.id+'">'+stages.map(k=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+k+'</option>').join("")+'</select></td></tr>');
  }
  el.innerHTML=tableHtml(["Reference","Applicant","Track","Resume","Stage"],rows);
