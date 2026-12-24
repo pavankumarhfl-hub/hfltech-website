@@ -51,6 +51,17 @@ const organization = {
       "url": "https://hfltech.in/company",
       "sameAs": [founderUrl]
     }
+,    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hfltech.in/#agentmesh",
+      "name": "AgentMesh",
+      "alternateName": "AgentMesh by HFL Tech",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://hfltech.in/agentmesh",
+      "creator": { "@id": "https://hfltech.in/#organization" },
+      "description": "An AI agent orchestration system with a browser-based reference runtime demonstrating execution lifecycle, scoped tool authorization and human approval simulation. See the documentation for current capabilities and implementation limits."
+    }
   ]
 };
 
