@@ -1,0 +1,147 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const config = window.HFL_PLATFORM_CONFIG || {};
+let supabase = null;
+let posthog = null;
+const ready = (async () => {
+  if (config.supabaseUrl && config.supabasePublishableKey) {
+    supabase = createClient(config.supabaseUrl, config.supabasePublishableKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  }
+  if (config.posthogProjectToken) {
+    try {
+      const mod = await import("https://esm.sh/posthog-js@1");
+      posthog = mod.default;
+      posthog.init(config.posthogProjectToken, {
+        api_host: config.posthogApiHost || "https://us.i.posthog.com",
+        defaults: "2026-01-30",
+        capture_pageview: true,
+        capture_pageleave: true,
+        autocapture: true,
+        capture_performance: { web_vitals: true },
+        session_recording: { maskAllInputs: true, maskTextSelector: "*" },
+      });
+    } catch (error) {
+      console.error("HFL analytics initialization failed", error);
+    }
+  }
+})();
+function capture(name, properties = {}) {
+  if (posthog) posthog.capture(name, properties);
+}
+function statusFor(form) {
+  return form.querySelector("[data-form-status]") || form.querySelector(".field-status") || form.querySelector("[aria-live]");
+}
+function setStatus(form, message, kind = "") {
+  const el = statusFor(form);
+  if (!el) return;
+  el.textContent = message;
+  el.className = kind ? `field-status ${kind}` : "field-status";
+}
+function setBusy(form, busy, label) {
+  const button = form.querySelector('[type="submit"]');
+  if (!button) return;
+  if (busy) {
+    button.dataset.originalLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = label || "Submitting…";
+  } else {
+    button.disabled = false;
+    button.textContent = button.dataset.originalLabel || "Submit";
+  }
+}
+function utm() {
+  const q = new URLSearchParams(location.search);
+  return { utm_source:q.get("utm_source")||"", utm_medium:q.get("utm_medium")||"", utm_campaign:q.get("utm_campaign")||"" };
+}
+async function invoke(body) {
+  await ready;
+  if (!supabase) throw new Error("The application service is not configured yet.");
+  const { data, error } = await supabase.functions.invoke("public-intake", { body });
+  if (error) {
+    const detail = data?.message || error.message || "Submission failed. Please try again.";
+    throw new Error(detail);
+  }
+  if (!data?.ok) throw new Error(data?.message || data?.error || "Submission failed.");
+  return data;
+}
+function toBase64(file) {
+  return file.arrayBuffer().then(buffer => {
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    return btoa(binary);
+  });
+}
+async function submitLead(fields) {
+  const result = await invoke({ type:"lead", fields:{ ...fields, ...utm(), consent:fields.consent === true }, website:fields.website || "" });
+  capture("hfl_lead_form_submitted", { service_category: String(fields.topic || "general").slice(0,80) });
+  return result;
+}
+async function submitApplication(form, initiative) {
+  const data = new FormData(form);
+  const file = data.get("resume");
+  if (!(file instanceof File) || !file.size) throw new Error("Please attach your resume.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("Your resume must be 10 MB or smaller.");
+  const allowed = new Set(["application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document"]);
+  if (!allowed.has(file.type)) throw new Error("Upload a PDF, DOC or DOCX resume.");
+  const fields = {
+    name:data.get("name"), email:data.get("email"), phone:data.get("phone") || "",
+    track:data.get("track"), location:data.get("location") || "",
+    education:data.get("education") || "", note:data.get("note") || "",
+    portfolio:data.get("portfolio") || data.get("links") || "",
+    linkedin:data.get("linkedin") || "", initiative,
+    consent: data.get("consent") === "on"
+  };
+  const base64 = await toBase64(file);
+  const result = await invoke({ type:"application", fields, file:{ filename:file.name, content_type:file.type, base64 }, website:data.get("website") || "" });
+  capture("hfl_application_submitted", { initiative, application_track:String(fields.track).slice(0,100) });
+  return result;
+}
+async function handleApplication(form, initiative) {
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    setBusy(form,true,"Uploading securely…");
+    setStatus(form,"Uploading your application securely…");
+    try {
+      const result = await submitApplication(form,initiative);
+      setStatus(form,`Application received. Reference: ${result.reference_code}. Email notification is ${result.email_status === "sent" ? "sent" : "pending email-domain setup"}.`,"success");
+      form.reset();
+    } catch (error) {
+      setStatus(form,error.message || "Unable to submit. Please try again.","error");
+    } finally { setBusy(form,false); }
+  });
+}
+function handleContact(form) {
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const fields = {
+      name:d.get("name"), email:d.get("email"), phone:d.get("phone") || "",
+      topic:d.get("topic"), company:d.get("company") || "", message:d.get("message"),
+      consent:form.querySelector("#agree")?.checked === true,
+      website:d.get("website") || ""
+    };
+    setBusy(form,true,"Submitting securely…");
+    setStatus(form,"Sending your enquiry securely…");
+    try {
+      const result = await submitLead(fields);
+      setStatus(form,`Enquiry received. Reference: ${result.reference_code}. Email notification is ${result.email_status === "sent" ? "sent" : "pending email-domain setup"}.`,"success");
+      form.reset();
+    } catch (error) {
+      setStatus(form,error.message || "Unable to submit. Please try again.","error");
+    } finally { setBusy(form,false); }
+  });
+}
+window.HFLPlatform = { ready, getClient:()=>supabase, submitLead, capture };
+document.addEventListener("DOMContentLoaded", () => {
+  const contact = document.querySelector("#contact-form");
+  if (contact) handleContact(contact);
+  const careers = document.querySelector("#application-form");
+  if (careers) handleApplication(careers,"HFL Tech");
+  const astra = document.querySelector("#astra-form");
+  if (astra) handleApplication(astra,"HFL Astra Space Technology");
+});
