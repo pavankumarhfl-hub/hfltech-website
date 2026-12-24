@@ -32,3 +32,10 @@
 .principles-strip article{padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
 .principles-strip h3{font-size:17px;margin:0 0 9px}.principles-strip p{color:#9ba1aa;line-height:1.65;margin:0}
 @media(max-width:760px){.service-group{grid-template-columns:1fr;gap:22px}.service-row{grid-template-columns:1fr;gap:6px}.engagement-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.home-service-list,.product-editorial,.principles-strip{grid-template-columns:1fr;gap:28px}.product-editorial{gap:34px}}
+
+.product-page .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.product-page .grid>.card{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;padding:25px 0;box-shadow:none}
+.product-page .grid>.card h3{font-size:18px;margin:0 0 9px}
+.product-page .grid>.card p{max-width:52ch;color:#a1a6af;line-height:1.65}
+.product-page .grid>.card a{font-size:14px}
+@media(max-width:700px){.product-page .grid{grid-template-columns:1fr;gap:0}}
