@@ -19,7 +19,6 @@ const ready = (async () => {
         capture_pageleave: true,
         autocapture: true,
         capture_performance: { web_vitals: true },
-        session_recording: { maskAllInputs: true, maskTextSelector: "*" },
       });
     } catch (error) {
       console.error("HFL analytics initialization failed", error);
