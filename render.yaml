@@ -8,7 +8,7 @@ services:
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://esm.sh https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com https://*.supabase.co https://*.posthog.com https://us.i.posthog.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://esm.sh https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com https://*.supabase.co https://*.posthog.com https://us.i.posthog.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Frame-Options
         value: DENY
@@ -334,6 +334,12 @@ services:
       - type: redirect
         source: /admin.html
         destination: /404
+      - type: rewrite
+        source: /login
+        destination: /auth.html
+      - type: rewrite
+        source: /signup
+        destination: /auth.html
       - type: rewrite
         source: /admin
         destination: /admin/index.html
