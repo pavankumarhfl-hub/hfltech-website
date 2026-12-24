@@ -57,13 +57,25 @@ async function renderTickets(){
  if(error){el.innerHTML='<div class="empty-state">Support access is not assigned.</div>';return;}
  el.innerHTML=tableHtml(["Subject","Priority","Status"],(data||[]).map(x=>'<tr><td>'+escapeHtml(x.subject)+'</td><td>'+escapeHtml(x.priority)+'</td><td>'+escapeHtml(x.status)+'</td></tr>'));
 }
+async function renderBilling(){
+ const el=$("#billing-table");
+ const {data,error}=await client.from("subscriptions").select("id,plan_code,status,provider,current_period_end,created_at,customers(company_name,contact_name,email)").order("created_at",{ascending:false}).limit(30);
+ if(error){el.innerHTML='<div class="empty-state">Billing access is not assigned.</div>';return;}
+ el.innerHTML=tableHtml(["Customer","Plan","Status","Provider","Period ends"],(data||[]).map(x=>'<tr><td>'+escapeHtml(x.customers?.company_name||x.customers?.contact_name||x.customers?.email||"Customer")+'<br><small>'+escapeHtml(x.customers?.email||"")+'</small></td><td>'+escapeHtml(x.plan_code)+'</td><td>'+escapeHtml(x.status)+'</td><td>'+escapeHtml(x.provider)+'</td><td>'+escapeHtml(x.current_period_end?new Date(x.current_period_end).toLocaleDateString():"—")+'</td></tr>'));
+}
+async function renderUsage(){
+ const el=$("#usage-table");
+ const {data,error}=await client.from("agent_usage_events").select("user_id,service,model,input_tokens,output_tokens,total_tokens,status,created_at").order("created_at",{ascending:false}).limit(40);
+ if(error){el.innerHTML='<div class="empty-state">Usage access is not assigned.</div>';return;}
+ el.innerHTML=tableHtml(["User","Service / model","Tokens","Status","Date"],(data||[]).map(x=>'<tr><td><small>'+escapeHtml(x.user_id)+'</small></td><td>'+escapeHtml(x.service)+'<br><small>'+escapeHtml(x.model||"—")+'</small></td><td>'+Number(x.total_tokens||0).toLocaleString()+'</td><td>'+escapeHtml(x.status)+'</td><td>'+new Date(x.created_at).toLocaleString()+'</td></tr>'));
+}
 async function loadWorkspace(user){
  $("#auth-panel").hidden=true;$("#workspace").hidden=false;
  const {data:membership,error}=await client.from("staff_memberships").select("role,department").eq("user_id",user.id).eq("is_active",true);
  if(error||!membership?.length){$("#workspace").hidden=true;$("#auth-panel").hidden=false;status($("#auth-status"),"This account is not authorized for the HFL Tech admin workspace.");await client.auth.signOut();return;}
  const roles=membership.map(x=>x.role);$("#welcome-title").textContent=roles.includes("owner")?"Pavan Kumar · Platform Owner":"HFL Tech Operations";$("#role-label").textContent="Access: "+roles.join(", ");
- const [leads,apps,projects,tickets,inbox]=await Promise.all([count("leads"),count("applications"),count("projects"),count("support_tickets"),count("inbox_messages")]);
- $("#kpi-grid").innerHTML=countCard("Website enquiries",leads)+countCard("Applications",apps)+countCard("Projects",projects)+countCard("Support tickets",tickets)+countCard("Inbox messages",inbox);
+ const [leads,apps,projects,tickets,inbox,subscriptions,usage]=await Promise.all([count("leads"),count("applications"),count("projects"),count("support_tickets"),count("inbox_messages"),count("subscriptions"),count("agent_usage_events")]);
+ $("#kpi-grid").innerHTML=countCard("Website enquiries",leads)+countCard("Applications",apps)+countCard("Projects",projects)+countCard("Support tickets",tickets)+countCard("Inbox messages",inbox)+countCard("Subscriptions",subscriptions)+countCard("Usage events",usage);
  $("#leads-panel").hidden=!roles.some(x=>["owner","admin","sales"].includes(x));
  $("#applications-panel").hidden=!roles.some(x=>["owner","admin","recruiter"].includes(x));
  $("#projects-panel").hidden=!roles.some(x=>["owner","admin","project_manager","support","finance"].includes(x));
