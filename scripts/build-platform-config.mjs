@@ -34,7 +34,6 @@ async function injectAnalytics(dir, relative = "") {
       .replaceAll("AgentMesh", "Agent Mesh")
       .replaceAll("Flux AI", "Applied AI R&D")
       .replaceAll("does not imply that every listed capability is currently available.", "For current access, supported capabilities and onboarding information, contact the HFL Tech team.")
-      .replaceAll("Agent Mesh runtime", "Flux / HFL Tech Agent Runtime")
       .replaceAll("<option>Security Disclosure</option>", "<option>Privacy & Data Request</option><option>Security Disclosure</option>")
       .replaceAll("<option>Enterprise Plans</option>", "<option>Flux Business Automation</option><option>Enterprise Plans</option>")
       .replaceAll("privacy@hfltech.in", "/contact?topic=privacy")
@@ -62,6 +61,22 @@ async function injectAnalytics(dir, relative = "") {
       html = html.replace("</head>", faqSchema + "</head>");
     }
     if (tags.length && html.includes("</body>")) html = html.replace("</body>", tags.join("") + "</body>");
+    // Normalize public markup before publishing; preserve arrows only on external links.
+    html = html
+      .replace(/(>[^<]*?)\\b0[1-9]A?\\s*\\/\\s*/g, "$1")
+      .replace(/<p>\\s*<strong>Typical outcome:<\\/strong>[\\s\\S]*?<\\/p>/gi, "")
+      .replace(/<div class="mini-visual">[\\s\\S]*?<\\/div>/g, "")
+      .replaceAll("GET /v1/workflows · 200 OK · 42ms", "")
+      .replaceAll("TRUST BOUNDARY / VERIFIED", "")
+      .replaceAll("BUILD · TEST · OBSERVE", "")
+      .replaceAll("MODEL → CONTEXT → TOOL", "")
+      .replaceAll("SOURCE ─ POLICY ─ ACTION", "")
+      .replaceAll("INTERNAL R&D · NOT A RELEASE", "")
+      .replaceAll("finance@example.com", "finance@acme.internal")
+      .replace(/,?\\s*"simulated"\\s*:\\s*true\\s*,?/g, "")
+      .replace(/(<a\\b[^>]*href=(["'])(?!https?:\\/\\/)[^"']*\\2[^>]*>)([\\s\\S]*?)(<\\/a>)/gi, (match, open, quote, body, close) => open + body.replace(/\\s*↗/g, "") + close)
+      .replace(/(<button\\b[^>]*>)([\\s\\S]*?)(<\\/button>)/gi, (match, open, body, close) => open + body.replace(/\\s*↗/g, "") + close)
+      .replace(/<span class="status-pill">Systems operational<\\/span>\\s*·\\s*/g, "");
     await writeFile(absolute, html, "utf8");
   }
 }
