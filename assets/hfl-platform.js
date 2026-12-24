@@ -144,4 +144,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (careers) handleApplication(careers,"HFL Tech");
   const astra = document.querySelector("#astra-form");
   if (astra) handleApplication(astra,"HFL Astra Space Technology");
+  document.querySelectorAll("a[data-role]").forEach(link => link.addEventListener("click", () => {
+    const select = document.querySelector("#app-track, #a-track");
+    if (select && [...select.options].some(option => option.value === link.dataset.role)) select.value = link.dataset.role;
+  }));
 });
