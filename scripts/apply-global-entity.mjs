@@ -66,6 +66,10 @@ const pageMetadata = {
     title: "AgentMesh by HFL Tech | Human-in-the-Loop AI Orchestration",
     description: "Explore AgentMesh by HFL Tech, a developer-focused AI agent orchestration system with a visible execution lifecycle, scoped tool permissions and human approval simulation."
   },
+  "/agentmesh/runtime": {
+    title: "AgentMesh by HFL Tech | Reference Runtime & Execution Tests",
+    description: "Inspect the AgentMesh by HFL Tech browser reference runtime, deterministic self-tests, execution trace and documented implementation limits."
+  },
   "/agentmesh-control": {
     title: "AgentMesh by HFL Tech | Deterministic Agent Control Lab",
     description: "Test the AgentMesh by HFL Tech browser reference runtime, inspect tool authorization and simulate human approval decisions in a local control lab."
@@ -174,7 +178,7 @@ function normalize(html, relative) {
     ICBM: "12.2958, 76.6394",
     "twitter:card": "summary_large_image",
     "og:site_name": "HFL Tech",
-    "og:type": "website",
+    "og:type": pathname.startsWith("/insights/") ? "article" : "website",
     "og:locale": "en_IN",
     "og:title": title,
     "og:description": description,
