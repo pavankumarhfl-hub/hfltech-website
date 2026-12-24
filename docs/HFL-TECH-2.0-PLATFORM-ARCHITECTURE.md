@@ -165,9 +165,11 @@ Free tiers are appropriate for development and an initial low-volume pilot, not 
 - Supabase project `hfltech-platform` is `ACTIVE_HEALTHY` in Mumbai (`ap-south-1`).
 - 22 public tables are present with RLS enabled.
 - Private Storage buckets created: `candidate-resumes` (10 MB), `lead-attachments` (20 MB), `project-files` (50 MB).
-- Edge Function `public-intake` is active (version 2). It accepts lead and recruitment submissions, validates consent and file types/sizes, uploads resumes privately, creates reference numbers and uses a database-backed IP-hash rate limit.
-- Email notifications are queued until a verified Resend domain and server-side email settings are configured.
+- Edge Function `public-intake` is active (version 4). It accepts lead and recruitment submissions, validates consent, file types/sizes and file signatures, uploads resumes privately, creates reference numbers, records consent and uses a database-backed IP-hash rate limit. It can send team and applicant email notifications after Resend is configured.
+- Resend domain `hfltech.in` has been created in the account, but DNS verification is still pending. Email notifications remain queued until the GoDaddy DNS setup is approved and server-side Resend settings are configured.
+- Uploaded resumes remain quarantined with `scan_status = pending`; the recruitment dashboard does not expose download links until a malware-scanning process marks a file clean. A scanning service is not yet connected.
 - Initial staff dashboard at `/admin` and customer portal at `/portal` are in the development branch.
+- Database audit triggers record changes to leads, applications, projects, support tickets, staff memberships and invoices.
 - Latest Supabase security/performance/health advisor check returned zero warnings.
 - No real submissions, production browser tests, customer access tests or restore tests have been performed yet.
 - The first owner account still needs to be created and assigned the `owner` role.
