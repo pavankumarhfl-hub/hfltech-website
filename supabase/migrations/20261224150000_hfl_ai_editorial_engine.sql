@@ -51,18 +51,24 @@ revoke all on public.editorial_articles,public.editorial_sources,public.editoria
 grant select,insert,update,delete on public.editorial_articles,public.editorial_sources,public.editorial_runs,public.editorial_jobs to authenticated;
 grant select on public.editorial_articles,public.editorial_sources to anon;
 grant all on public.editorial_articles,public.editorial_sources,public.editorial_runs,public.editorial_jobs to service_role;
+drop policy if exists editorial_articles_staff_access on public.editorial_articles;
 create policy editorial_articles_staff_access on public.editorial_articles for all to authenticated
 using(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')))
 with check(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')));
+drop policy if exists editorial_sources_staff_access on public.editorial_sources;
 create policy editorial_sources_staff_access on public.editorial_sources for all to authenticated
 using(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')))
 with check(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')));
+drop policy if exists editorial_runs_staff_access on public.editorial_runs;
 create policy editorial_runs_staff_access on public.editorial_runs for all to authenticated
 using(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')))
 with check(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')));
+drop policy if exists editorial_jobs_staff_access on public.editorial_jobs;
 create policy editorial_jobs_staff_access on public.editorial_jobs for all to authenticated
 using(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')))
 with check(exists(select 1 from public.staff_memberships sm where sm.user_id=(select auth.uid()) and sm.is_active and sm.role in('owner','admin')));
+drop policy if exists editorial_published_public_read on public.editorial_articles;
 create policy editorial_published_public_read on public.editorial_articles for select to anon,authenticated using(status='published');
+drop policy if exists editorial_published_sources_public_read on public.editorial_sources;
 create policy editorial_published_sources_public_read on public.editorial_sources for select to anon,authenticated
 using(exists(select 1 from public.editorial_articles a where a.id=article_id and a.status='published'));
