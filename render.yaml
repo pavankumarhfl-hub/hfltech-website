@@ -29,6 +29,15 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
+        source: /flux
+        destination: /flux.html
+      - type: redirect
+        source: /careers
+        destination: /careers.html
+      - type: redirect
+        source: /astra-careers
+        destination: /astra-careers.html
+      - type: redirect
         source: /agentmesh.html
         destination: /agentmesh
       - type: redirect
@@ -80,10 +89,7 @@ services:
         destination: https://hflfoundation.in/
       - type: redirect
         source: /astra-internships.html
-        destination: /404
-      - type: redirect
-        source: /astra-careers.html
-        destination: /404
+        destination: /astra-careers.html
       - type: redirect
         source: /robotics.html
         destination: /404
@@ -125,7 +131,7 @@ services:
         destination: /research
       - type: redirect
         source: /flux-ai.html
-        destination: /research
+        destination: /flux.html
       - type: redirect
         source: /roadmap.html
         status: 301
@@ -149,12 +155,10 @@ services:
       - type: redirect
         source: /blog-ai-agents.html
         destination: /research
-      - type: redirect
-        source: /careers.html
-        destination: /company
+
       - type: redirect
         source: /internships.html
-        destination: /company
+        destination: /careers.html
       - type: redirect
         source: /press.html
         destination: /contact
