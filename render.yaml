@@ -70,26 +70,21 @@ services:
         destination: /contact
       - type: redirect
         source: /education.html
-        status: 301
         destination: https://hflfoundation.in/education
       - type: redirect
         source: /volunteer.html
-        status: 301
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /volunteer
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /cyber.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /ecosystem.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /blog-hfl-ecosystem.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
         source: /foundation.html
@@ -123,7 +118,6 @@ services:
         destination: /services
       - type: redirect
         source: /technology.html
-        status: 301
         destination: /engineering
       - type: redirect
         source: /docs.html
@@ -133,22 +127,18 @@ services:
         destination: /docs
       - type: redirect
         source: /agentmesh-control.html
-        status: 301
         destination: /agentmesh
       - type: redirect
         source: /projects.html
-        status: 301
         destination: /research
       - type: redirect
         source: /flux-ai.html
         destination: /flux.html
       - type: redirect
         source: /roadmap.html
-        status: 301
         destination: /research
       - type: redirect
         source: /founder.html
-        status: 301
         destination: /company
       - type: redirect
         source: /privacy-policy.html
