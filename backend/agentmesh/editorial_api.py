@@ -141,7 +141,7 @@ def generate_draft(payload: GenerateInput, authorization: str | None = Header(de
 def set_article_status(article_id: str, payload: StatusInput, authorization: str | None = Header(default=None)) -> dict[str,Any]:
     user=_staff(authorization)
     if payload.status not in ("approved","rejected","archived"): raise HTTPException(400,"Only approve, reject or archive actions are available here.")
-    rows=_db("editorial_articles","GET",f"select=id,brand,status,source_count& id=eq.{quote(article_id)}".replace("& ","&"))
+    rows=_db("editorial_articles","GET",f"select=id,brand,status,source_count&id=eq.{quote(article_id)}")
     if not rows: raise HTTPException(404,"Article not found.")
     if payload.status=="approved" and int(rows[0].get("source_count",0))<2:
         raise HTTPException(409,"At least two source references are required before approval.")
@@ -149,3 +149,24 @@ def set_article_status(article_id: str, payload: StatusInput, authorization: str
     if payload.status=="approved": patch.update({"approved_by":user["id"],"approved_at":datetime.now(timezone.utc).isoformat()})
     updated=_db("editorial_articles","PATCH",f"id=eq.{quote(article_id)}",patch)
     return updated[0] if updated else {"id":article_id,"status":payload.status}
+
+
+@router.post("/articles/{article_id}/publish")
+def publish_article(article_id: str, authorization: str | None = Header(default=None)) -> dict[str,Any]:
+    _staff(authorization)
+    rows=_db("editorial_articles","GET",f"select=id,brand,status,slug&id=eq.{quote(article_id)}")
+    if not rows: raise HTTPException(404,"Article not found.")
+    article=rows[0]
+    if article.get("status")!="approved": raise HTTPException(409,"Approve the article before publishing.")
+    brand=article["brand"]
+    hook=os.getenv("HFL_TECH_DEPLOY_HOOK" if brand=="hfl_tech" else "HFL_FOUNDATION_DEPLOY_HOOK","").strip()
+    if not hook: raise HTTPException(503,"The website deploy hook is not configured. The article remains approved and unpublished.")
+    canonical=f"{BRAND_CONFIG[brand]['site']}/{BRAND_CONFIG[brand]['path']}/{article['slug']}.html"
+    now=datetime.now(timezone.utc).isoformat()
+    updated=_db("editorial_articles","PATCH",f"id=eq.{quote(article_id)}",{"status":"published","published_at":now,"canonical_url":canonical,"updated_at":now})
+    try:
+        _http(hook,"POST",{})
+    except HTTPException:
+        _db("editorial_articles","PATCH",f"id=eq.{quote(article_id)}",{"status":"approved","published_at":None,"canonical_url":None})
+        raise HTTPException(502,"Deploy could not be triggered. Article has been returned to approved status.") from None
+    return {"article":updated[0] if updated else {"id":article_id,"status":"published"},"deploy_triggered":True,"canonical_url":canonical}
