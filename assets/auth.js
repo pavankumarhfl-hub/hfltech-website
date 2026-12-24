@@ -47,9 +47,14 @@ async function oauth(provider) {
   if(error)showError(error.message);
 }
 async function init() {
-  if(!client){showError("Account service is not configured yet.");return;}
-  const {data:{session}}=await client.auth.getSession();
-  if(session?.user) { location.replace(await destinationAfterAuth(session.user)); return; }
+  if(!client){showError("Account service is not configured. Please contact HFL Tech support.");return;}
+  try {
+    const {data:{session}}=await client.auth.getSession();
+    if(session?.user) { location.replace(await destinationAfterAuth(session.user)); return; }
+  } catch (error) {
+    // A failed session lookup must not prevent the sign-in form from being usable.
+    showError("We could not restore your existing session. You can still sign in below.");
+  }
   client.auth.onAuthStateChange(async(event,session)=>{
     if(session?.user && ["SIGNED_IN","TOKEN_REFRESHED"].includes(event)) {
       window.HFLPlatform?.identify?.(session.user);
