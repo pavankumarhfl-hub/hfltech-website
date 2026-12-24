@@ -63,7 +63,7 @@ function normalize(html) {
   });
   html = html.replace(/<\/head>/i, schemaTag + '<meta property="og:image:alt" content="HFL Tech — AI systems and workflow automation software, Mysuru, Karnataka, India"></head>');
   html = html.replace(/<span>©\s*\d{4}\s+HFL Tech\. All rights reserved\.<\/span>/i, "<span>© 2026 HFL Tech. All rights reserved.</span>");
-  if (/<footer\\b/i.test(html) && !html.includes("hfl-entity-footer")) {
+  if (/<footer\b/i.test(html) && !html.includes("hfl-entity-footer")) {
     html = html.replace(/<\/footer>/i, footerBlock + "</footer>");
   }
   return html;
