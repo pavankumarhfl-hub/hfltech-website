@@ -196,9 +196,16 @@ def build_provider_chain() -> FallbackProvider:
     if raw:
         entries = [_parse_provider_entry(part) for part in raw.split(",") if part.strip()]
     else:
-        base = os.getenv("AGENTMESH_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        model = os.getenv("AGENTMESH_MODEL", "gpt-4.1-mini")
-        name = next((key for key, (url, _, _) in _PROVIDER_DEFAULTS.items() if base == url), "openai" if "openai.com" in base else "custom")
+        # Prefer Groq automatically when its server-side key is present.
+        # Explicit AGENTMESH_PROVIDERS always takes precedence.
+        if os.getenv("GROQ_API_KEY"):
+            name = "groq"
+            base = os.getenv("AGENTMESH_BASE_URL", _PROVIDER_DEFAULTS["groq"][0]).rstrip("/")
+            model = os.getenv("AGENTMESH_MODEL", _PROVIDER_DEFAULTS["groq"][2])
+        else:
+            base = os.getenv("AGENTMESH_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+            model = os.getenv("AGENTMESH_MODEL", "gpt-4.1-mini")
+            name = next((key for key, (url, _, _) in _PROVIDER_DEFAULTS.items() if base == url), "openai" if "openai.com" in base else "custom")
         entries = [(name, model, base)]
 
     providers: list[OpenAICompatibleProvider] = []
