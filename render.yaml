@@ -78,6 +78,39 @@ services:
       - type: redirect
         source: /contact.html
         destination: /contact
+        status: 301
+      - type: redirect
+        source: /privacy.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /privacy-v2.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /terms.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /terms-v2.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /cookies.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /cookies-v2.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /refund-policy.html
+        destination: /refund-policy
+        status: 301
+      - type: redirect
+        source: /refund-v2.html
+        destination: /refund-policy
+        status: 301
       - type: redirect
         source: /education.html
         destination: https://hflfoundation.in/education
