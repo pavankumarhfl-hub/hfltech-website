@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hfltech.in/</loc></url>
-  <url><loc>https://hfltech.in/agentmesh</loc></url>
+  <url><loc>https://hfltech.in/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hfltech.in/agentmesh</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hfltech.in/agentmesh-control</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hfltech.in/agentmesh/runtime</loc></url>
   <url><loc>https://hfltech.in/flux</loc></url>
   <url><loc>https://hfltech.in/services</loc></url>
   <url><loc>https://hfltech.in/website-development</loc></url>
-  <url><loc>https://hfltech.in/pricing</loc></url>
+  <url><loc>https://hfltech.in/pricing</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hfltech.in/engineering</loc></url>
-  <url><loc>https://hfltech.in/docs</loc></url>
-  <url><loc>https://hfltech.in/evidence</loc></url>
-  <url><loc>https://hfltech.in/research</loc></url>
+  <url><loc>https://hfltech.in/docs</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hfltech.in/evidence</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hfltech.in/research</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hfltech.in/company</loc></url>
   <url><loc>https://hfltech.in/careers</loc></url>
   <url><loc>https://hfltech.in/astra-careers</loc></url>
