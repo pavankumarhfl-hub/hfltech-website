@@ -50,6 +50,17 @@ async function injectAnalytics(dir, relative = "") {
       .replaceAll("not the production AgentMesh API", "HFL Tech Agent Runtime reference")
       .replaceAll("does not prove production scale, customer usage, revenue, benchmark superiority or deployment outside this website.", "The interactive reference demonstrates lifecycle execution and policy decisions in a controlled browser environment.")
       .replaceAll("not a claim that every component is deployed in every HFL Tech product.", "Engineering choices are selected to match the requirements and operating context of each system.");
+    const fluxResearchCard = '<article class="card"><h3>Flux AI research</h3><p>An internal R&D track exploring AI coding and reasoning systems; not a released product.</p><div class="mini-visual">INTERNAL R&D · NOT A RELEASE</div></article>';
+    const appliedResearchCard = '<article class="card"><h3>Applied AI R&D</h3><p>Research into code reasoning, evaluation harnesses and multi-step orchestration.</p><div class="mini-visual">RESEARCH · EVALUATION · SYSTEMS</div></article>';
+    html = html.replace(fluxResearchCard, appliedResearchCard)
+      .replace('<article class="card"><span class="eyebrow">SPACE TECHNOLOGY</span><h3>HFL Astra</h3><p>A separate HFL space-technology initiative with dedicated technical application tracks.</p><a href="/astra-careers.html">Astra opportunities ↗</a></article>', "")
+      .replace(' · <a href="/astra-careers.html">HFL Astra</a>', "")
+      .replace("Talk with HFL Tech about AgentMesh, custom AI systems or software engineering.", "Start with Agent Mesh, deploy Flux, or partner with HFL Tech on custom software engineering.")
+      .replace('"knowsAbout":[', '"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://hfltech.in/contact"},"knowsAbout":[');
+    if (relative === path.join("pricing", "index.html") && !html.includes('"@type":"FAQPage"')) {
+      const faqSchema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a software project priced?","acceptedAnswer":{"@type":"Answer","text":"HFL Tech prepares a written scope with deliverables, exclusions, milestones, timeline and payment schedule before work begins."}},{"@type":"Question","name":"Can I request a custom enterprise plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Submit an Enterprise Plans inquiry through the HFL Tech direct inquiry portal."}},{"@type":"Question","name":"Are Agent Mesh and Flux plans available for immediate checkout?","acceptedAnswer":{"@type":"Answer","text":"Contact HFL Tech to confirm current access, plan terms and onboarding before payment."}},{"@type":"Question","name":"When do I pay for an engineering project?","acceptedAnswer":{"@type":"Answer","text":"Payment milestones and applicable taxes are stated in the approved proposal before the engagement starts."}}]}</script>';
+      html = html.replace("</head>", faqSchema + "</head>");
+    }
     if (tags.length && html.includes("</body>")) html = html.replace("</body>", tags.join("") + "</body>");
     await writeFile(absolute, html, "utf8");
   }
