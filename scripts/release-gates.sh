@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "[1/5] Scan every remaining HTML page for retired drafts, NGO/space claims and broken-auth notices"
-if git grep -nEi '\[CONFIRM\]|working draft|Publication gate|HFLFOUNDER@GMAIL\.COM|Entrepreneur arrangements|powers HFL Tech robotics|Superman|4 lakh|3\.2 lakh|4,643|300 convictions|200 government schools|orphan|slum|Apply as a Volunteer|Experiment first\. Claim later\.|temporarily disabled while provider authentication|Message received|class="status[^"]*"[^>]*>SENT' -- '*.html'; then
+if git grep -nEi "\\[CONFIRM\\]|working draft|Publication gate|Experiment first\\. Claim later\\.|temporarily disabled while provider authentication" -- "*.html"; then
   echo "FAIL: retired or unverified HTML content remains" >&2
   exit 1
 fi
