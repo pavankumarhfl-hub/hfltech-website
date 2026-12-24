@@ -26,7 +26,7 @@ async function renderApplications(){
   rows.push('<tr><td>'+escapeHtml(x.reference_code)+'</td><td>'+escapeHtml(x.full_name)+'<small><br>'+escapeHtml(x.initiative)+'</small></td><td>'+escapeHtml(x.application_track)+'</td><td>'+fileLabel+'</td><td><select class="status-select" data-app="'+x.id+'">'+stages.map(k=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+k+'</option>').join("")+'</select></td></tr>');
  }
  el.innerHTML=tableHtml(["Reference","Applicant","Track","Resume","Stage"],rows);
- el.querySelectorAll("[data-app]").forEach(s=>s.addEventListener("change",async()=>{const {error}=await client.from("applications").update({status:s.value}).eq("id",s.dataset.app);if(error)status($("#dashboard-status"),"Could not update application stage.");else status($("#dashboard-status"),"Application stage updated.","success");}));
+ el.querySelectorAll("[data-app]").forEach(s=>s.addEventListener("change",async()=>{const previous=data.find(x=>x.id===s.dataset.app)?.status;const {error}=await client.from("applications").update({status:s.value}).eq("id",s.dataset.app);if(error){status($("#dashboard-status"),"Could not update application stage.");return;}await client.from("application_events").insert({application_id:s.dataset.app,from_status:previous,to_status:s.value,note:"Status updated from recruitment dashboard."});status($("#dashboard-status"),"Application stage updated.","success");}));
 }
 async function renderProjects(){
  const el=$("#projects-table");const {data,error}=await client.from("projects").select("id,project_code,name,status,due_date").order("created_at",{ascending:false}).limit(12);
