@@ -2,44 +2,107 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
-const supabaseUrl = process.env.SUPABASE_URL || "https://bgzcckqlhsrdqexktsvi.supabase.co";
-const publicKey = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_xWsmzvWFJd7sVjNJBmTmtg_Dxn0XY6H";
+const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
+const publicKey = process.env.SUPABASE_PUBLISHABLE_KEY || "";
 const brand = process.env.EDITORIAL_BRAND || "hfl_tech";
 const config = {
-  hfl_tech: { host: "https://hfltech.in", folder: "insights", label: "HFL Tech Insights", name: "HFL Tech" },
-  hfl_foundation: { host: "https://hflfoundation.in", folder: "news", label: "HFL Foundation News", name: "HFL Foundation" }
+  hfl_tech: { host: "https://hfltech.in", folder: "insights", name: "HFL Tech", label: "HFL Tech Insights", base: "index.html" },
+  hfl_foundation: { host: "https://hflfoundation.in", folder: "news", name: "HFL Foundation", label: "HFL Foundation News", base: "index.html" }
 }[brand];
 if (!config) throw new Error("EDITORIAL_BRAND must be hfl_tech or hfl_foundation");
-const endpoint = new URL("/rest/v1/editorial_articles", supabaseUrl);
-endpoint.searchParams.set("select", "id,title,slug,excerpt,content_markdown,seo_title,meta_description,focus_keyword,published_at,canonical_url");
-endpoint.searchParams.set("brand", "eq." + brand);
-endpoint.searchParams.set("status", "eq.published");
-endpoint.searchParams.set("order", "published_at.desc");
-const response = await fetch(endpoint, { headers: { apikey: publicKey, Authorization: "Bearer " + publicKey } });
+if (!supabaseUrl || !publicKey) throw new Error("Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the Render build environment.");
+
+const headers = { apikey: publicKey, Authorization: "Bearer " + publicKey };
+const articlesUrl = new URL("/rest/v1/editorial_articles", supabaseUrl);
+for (const [k,v] of Object.entries({select:"id,title,slug,excerpt,content_markdown,seo_title,meta_description,focus_keyword,published_at,canonical_url,metadata",brand:"eq."+brand,status:"eq.published",order:"published_at.desc"})) articlesUrl.searchParams.set(k,v);
+const response = await fetch(articlesUrl, { headers });
 if (!response.ok) throw new Error("Editorial content fetch failed: " + response.status);
 const articles = await response.json();
-const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-const markdownToHtml = value => escape(value).split(/\n{2,}/).map(block => {
-  const heading = block.match(/^(#{1,3})\s+(.+)$/);
-  if (heading) { const level=heading[1].length; return "<h"+level+">"+escape(heading[2])+"</h"+level+">"; }
-  if (/^[-*]\s/m.test(block)) return "<ul>"+block.split("\n").filter(x=>/^[-*]\s/.test(x)).map(x=>"<li>"+x.replace(/^[-*]\s/,"")+"</li>").join("")+"</ul>";
-  return "<p>"+block.replace(/\n/g,"<br>")+"</p>";
-}).join("\n");
-const shell = (article, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>${escape(article.seo_title || article.title)}</title><meta name="description" content="${escape(article.meta_description || article.excerpt)}"><link rel="canonical" href="${escape(article.canonical_url || config.host+"/"+config.folder+"/"+article.slug)}"><meta property="og:type" content="article"><meta property="og:title" content="${escape(article.title)}"><meta property="og:description" content="${escape(article.excerpt)}"><style>body{margin:0;font:17px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;color:#171717;background:#fff}.wrap{max-width:780px;margin:0 auto;padding:42px 22px 80px}a{color:inherit}.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:700}.eyebrow{margin-top:64px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#777}h1{font-size:clamp(34px,6vw,54px);line-height:1.12;letter-spacing:-.04em;margin:14px 0 18px}h2{margin-top:38px;font-size:27px;line-height:1.25}p{color:#444}.excerpt{font-size:20px;color:#555}.article{margin-top:36px}.back{display:inline-block;margin-top:44px;color:#666;font-size:14px}</style></head><body><main class="wrap"><a class="brand" href="/">${config.name}</a><div class="eyebrow">${config.label}</div><h1>${escape(article.title)}</h1><p class="excerpt">${escape(article.excerpt)}</p><article class="article">${body}</article><a class="back" href="/${config.folder}/">← All ${config.label}</a></main></body></html>`;
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const inline = value => esc(value)
+  .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>')
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+  .replace(/`([^`]+)`/g, "<code>$1</code>");
+const markdownToHtml = value => {
+  const blocks = String(value || "").trim().split(/\n\s*\n/);
+  const html = [];
+  let list = [];
+  const closeList = () => { if (list.length) { html.push("<ul>" + list.map(x => "<li>" + inline(x) + "</li>").join("") + "</ul>"); list = []; } };
+  for (const block of blocks) {
+    const lines = block.split("\n");
+    if (lines.every(line => /^[-*]\s+/.test(line))) { list.push(...lines.map(line => line.replace(/^[-*]\s+/, ""))); continue; }
+    closeList();
+    const heading = block.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) { const level = heading[1].length; html.push("<h"+level+">"+inline(heading[2])+"</h"+level+">"); }
+    else html.push("<p>"+lines.map(inline).join("<br>")+"</p>");
+  }
+  closeList();
+  return html.join("\n");
+};
+
+const baseHtml = await readFile(path.join(root, config.base), "utf8");
+const headMatch = baseHtml.match(/<head>([\s\S]*?)<\/head>/i);
+const headerMatch = baseHtml.match(/<header\b[\s\S]*?<\/header>/i);
+const footerMatch = baseHtml.match(/<footer\b[\s\S]*?<\/footer>/i);
+if (!headMatch || !headerMatch || !footerMatch) throw new Error("Could not find the existing site head, header and footer. Refusing to publish pages with a different site shell.");
+const cleanHead = headMatch[1]
+  .replace(/<title>[\s\S]*?<\/title>/i, "")
+  .replace(/<meta\s+name=["']description["'][^>]*>/i, "")
+  .replace(/<link\s+rel=["']canonical["'][^>]*>/i, "")
+  .replace(/<meta\s+name=["']keywords["'][^>]*>/i, "")
+  .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "")
+  .replace(/<meta\s+name=["']twitter:[^"']+["'][^>]*>/gi, "")
+  .replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/gi, "");
+const headFor = article => {
+  const url = article.canonical_url || config.host + "/" + config.folder + "/" + article.slug + ".html";
+  const title = article.seo_title || article.title;
+  const description = article.meta_description || article.excerpt;
+  const keywords = [article.focus_keyword, ...(article.metadata?.tags || []), ...(article.metadata?.related_queries || [])].filter(Boolean).join(", ");
+  const schema = {
+    "@context":"https://schema.org", "@type":"Article", "headline":article.title,
+    "description":description, "mainEntityOfPage":{"@type":"WebPage","@id":url},
+    "datePublished":article.published_at || undefined, "dateModified":article.published_at || undefined,
+    "author":{"@type":"Organization","name":config.name},
+    "publisher":{"@type":"Organization","name":config.name,"url":config.host}
+  };
+  return "<head>" + cleanHead +
+    "<title>"+esc(title)+"</title><meta name=\"description\" content=\""+esc(description)+"\">" +
+    (keywords ? "<meta name=\"keywords\" content=\""+esc(keywords)+"\">" : "") +
+    "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\"><link rel=\"canonical\" href=\""+esc(url)+"\">" +
+    "<meta property=\"og:type\" content=\"article\"><meta property=\"og:site_name\" content=\""+esc(config.name)+"\"><meta property=\"og:title\" content=\""+esc(title)+"\"><meta property=\"og:description\" content=\""+esc(description)+"\"><meta property=\"og:url\" content=\""+esc(url)+"\">" +
+    "<meta name=\"twitter:card\" content=\"summary\"><meta name=\"twitter:title\" content=\""+esc(title)+"\"><meta name=\"twitter:description\" content=\""+esc(description)+"\">" +
+    "<script type=\"application/ld+json\">"+JSON.stringify(schema)+"</script></head>";
+};
+const articlePage = article => {
+  const body = markdownToHtml(article.content_markdown);
+  const date = article.published_at ? new Date(article.published_at).toLocaleDateString("en-IN",{year:"numeric",month:"long",day:"numeric"}) : "";
+  const url = article.canonical_url || config.host + "/" + config.folder + "/" + article.slug + ".html";
+  const main = `<main id="main" class="editorial-main"><section class="editorial-wrap"><a class="editorial-back" href="/${config.folder}/">← ${config.label}</a><p class="editorial-eyebrow">${config.label}</p><h1>${esc(article.title)}</h1><p class="editorial-excerpt">${esc(article.excerpt)}</p><p class="editorial-byline">${esc(config.name)} Editorial Desk${date ? " · "+esc(date) : ""}</p><article class="editorial-content">${body}</article><p class="editorial-canonical">Published by <a href="${config.host}/">${esc(config.name)}</a>.</p><a class="editorial-back" href="/${config.folder}/">← Back to all articles</a></section></main>`;
+  return "<!doctype html><html lang=\"en-IN\">"+headFor(article)+
+    "<body>"+headerMatch[0]+main+footerMatch[0]+
+    "<style>.editorial-wrap{width:min(820px,calc(100% - 40px));margin:0 auto;padding:64px 0 100px}.editorial-back{display:inline-block;color:var(--muted,#888);font-size:14px;text-decoration:none;margin:8px 0 26px}.editorial-eyebrow{font:12px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#888);margin:24px 0 12px}.editorial-wrap h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.045em;margin:0 0 22px}.editorial-excerpt{font-size:clamp(18px,2.5vw,22px);line-height:1.55;color:var(--muted,#888);max-width:720px}.editorial-byline{font-size:13px;color:var(--muted,#888);margin:24px 0 38px}.editorial-content{font-size:17px;line-height:1.8;max-width:760px}.editorial-content h2{font-size:27px;line-height:1.25;margin:42px 0 12px;letter-spacing:-.025em}.editorial-content h3{font-size:21px;margin:30px 0 10px}.editorial-content p{margin:0 0 20px}.editorial-content ul{padding-left:24px;margin:0 0 24px}.editorial-content li{padding-left:4px;margin:8px 0}.editorial-content a{color:inherit;text-decoration:underline;text-underline-offset:3px}.editorial-content code{font-family:ui-monospace,monospace;font-size:.9em}.editorial-canonical{margin-top:48px;padding-top:22px;border-top:1px solid var(--line,rgba(128,128,128,.25));font-size:13px;color:var(--muted,#888)}@media(max-width:600px){.editorial-wrap{padding-top:38px}}</style></body></html>`;
+};
+const indexPage = () => {
+  const cards = articles.map(a => '<article class="editorial-card"><p class="editorial-eyebrow">'+esc(a.metadata?.category || config.label)+'</p><h2><a href="./'+esc(a.slug)+'.html">'+esc(a.title)+'</a></h2><p>'+esc(a.excerpt)+'</p></article>').join("");
+  const fake = {title:config.label,seo_title:config.label,meta_description:"Articles and practical guides from "+config.name+".",excerpt:"",slug:"",published_at:null,metadata:{}};
+  return "<!doctype html><html lang=\"en-IN\">"+headFor(fake)+"<body>"+headerMatch[0]+
+    '<main id="main"><section class="editorial-wrap"><p class="editorial-eyebrow">'+esc(config.label)+'</p><h1>'+esc(config.label)+'</h1><p class="editorial-excerpt">Practical guides, research notes and updates from '+esc(config.name)+'.</p><div class="editorial-list">'+cards+'</div></section></main>'+
+    footerMatch[0]+'<style>.editorial-wrap{width:min(1000px,calc(100% - 40px));margin:0 auto;padding:64px 0 100px}.editorial-eyebrow{font:12px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#888)}.editorial-wrap h1{font-size:clamp(36px,6vw,58px);line-height:1.1}.editorial-card{padding:26px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))}.editorial-card h2{font-size:clamp(22px,3vw,30px);margin:8px 0}.editorial-card a{color:inherit;text-decoration:none}.editorial-card a:hover{text-decoration:underline}.editorial-card p{max-width:760px;color:var(--muted,#888);line-height:1.7}</style></body></html>';
+};
 const outDir = path.join(root, config.folder);
 await mkdir(outDir, { recursive: true });
-const urls=[];
-for (const article of articles) {
-  const html = shell(article, markdownToHtml(article.content_markdown || ""));
-  await writeFile(path.join(outDir, article.slug + ".html"), html, "utf8");
-  urls.push(config.host + "/" + config.folder + "/" + article.slug + ".html");
-}
-const index = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${config.label} | ${config.name}</title><meta name="description" content="Updates and articles from ${config.name}."></head><body style="font:16px/1.6 system-ui;max-width:850px;margin:50px auto;padding:0 20px"><a href="/">${config.name}</a><h1>${config.label}</h1><ul>${articles.map(a=>'<li><a href="./'+escape(a.slug)+'.html">'+escape(a.title)+'</a><p>'+escape(a.excerpt)+'</p></li>').join("")}</ul></body></html>`;
-await writeFile(path.join(outDir, "index.html"), index, "utf8");
+for (const article of articles) await writeFile(path.join(outDir, article.slug + ".html"), articlePage(article), "utf8");
+await writeFile(path.join(outDir,"index.html"),indexPage(),"utf8");
+
 const sitemapPath=path.join(root,"sitemap.xml");
 try {
   let sitemap=await readFile(sitemapPath,"utf8");
-  for (const url of urls) if (!sitemap.includes(url)) sitemap=sitemap.replace("</urlset>", "<url><loc>"+escape(url)+"</loc></url></urlset>");
+  for (const article of articles) {
+    const url=config.host+"/"+config.folder+"/"+article.slug+".html";
+    if (!sitemap.includes(url)) sitemap=sitemap.replace("</urlset>","<url><loc>"+esc(url)+"</loc><lastmod>"+new Date(article.published_at||Date.now()).toISOString().slice(0,10)+"</lastmod></url></urlset>");
+  }
   await writeFile(sitemapPath,sitemap,"utf8");
-} catch {}
-console.log("Editorial static build complete:", brand, articles.length, "published articles.");
+} catch (error) { throw new Error("Could not update the existing sitemap: "+error.message); }
+console.log("Editorial static build complete:",brand,articles.length,"published articles using the existing site header, footer and stylesheet.");
