@@ -82,7 +82,7 @@ const cleanHead = headMatch[1]
   .replace(/<script\s+type=["']application\/ld\+json["'][\s\S]*?<\/script>/gi, "");
 
 function headFor(article, canonicalOverride) {
-  const url = canonicalOverride || article.canonical_url || config.host + "/" + config.folder + "/" + article.slug;
+  const url = canonicalOverride || config.host + "/" + config.folder + "/" + article.slug;
   const title = article.seo_title || article.title;
   const description = article.meta_description || article.excerpt;
   const tags = Array.isArray(article.metadata?.tags) ? article.metadata.tags : [];
@@ -171,7 +171,7 @@ await writeFile(path.join(outDir,"index.html"),indexPage(),"utf8");
 const sitemapPath = path.join(root,"sitemap.xml");
 let sitemap = await readFile(sitemapPath,"utf8");
 for (const article of articles) {
-  const url = config.host + "/" + config.folder + "/" + article.slug + "/index.html";
+  const url = config.host + "/" + config.folder + "/" + article.slug;
   if (!sitemap.includes(url)) sitemap = sitemap.replace("</urlset>","<url><loc>" + esc(url) + "</loc><lastmod>" +
     new Date(article.published_at || Date.now()).toISOString().slice(0,10) + "</lastmod></url></urlset>");
 }
