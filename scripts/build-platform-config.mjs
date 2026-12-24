@@ -37,7 +37,11 @@ async function injectAnalytics(dir, relative = "") {
       .replaceAll("hflfounder@gmail.com", "/contact")
       .replaceAll(">Leave this field empty</label>", "></label>")
       .replaceAll("Flux AI: internal R&D · NOT A RELEASE", "Applied AI R&D")
-      .replaceAll("Flux AI research · INTERNAL R&D · NOT A RELEASE", "Applied AI R&D");
+      .replaceAll("Flux AI research · INTERNAL R&D · NOT A RELEASE", "Applied AI R&D")
+      .replaceAll('href="mailto:/contact?topic=privacy">/contact?topic=privacy</a>', 'href="/contact?topic=privacy">Privacy &amp; Data Request Portal</a>')
+      .replaceAll('href="mailto:/contact">/contact</a>', 'href="/contact">HFL Tech Direct Inquiry Portal</a>')
+      .replaceAll("For privacy questions or requests, email ", "For privacy questions or requests, use the ")
+      .replaceAll("by emailing ", "through the ");
     if (tags.length && html.includes("</body>")) html = html.replace("</body>", tags.join("") + "</body>");
     await writeFile(absolute, html, "utf8");
   }
