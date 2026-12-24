@@ -49,7 +49,9 @@ alter table public.editorial_runs enable row level security;
 alter table public.editorial_jobs enable row level security;
 revoke all on public.editorial_articles,public.editorial_sources,public.editorial_runs,public.editorial_jobs from anon,authenticated;
 grant select,insert,update,delete on public.editorial_articles,public.editorial_sources,public.editorial_runs,public.editorial_jobs to authenticated;
-grant select on public.editorial_articles,public.editorial_sources to anon;
+revoke all on public.editorial_articles from anon;
+grant select (id,brand,title,slug,excerpt,content_markdown,seo_title,meta_description,focus_keyword,published_at,canonical_url) on public.editorial_articles to anon;
+revoke all on public.editorial_sources from anon;
 grant all on public.editorial_articles,public.editorial_sources,public.editorial_runs,public.editorial_jobs to service_role;
 drop policy if exists editorial_articles_staff_access on public.editorial_articles;
 create policy editorial_articles_staff_access on public.editorial_articles for all to authenticated
@@ -70,5 +72,3 @@ with check(exists(select 1 from public.staff_memberships sm where sm.user_id=(se
 drop policy if exists editorial_published_public_read on public.editorial_articles;
 create policy editorial_published_public_read on public.editorial_articles for select to anon,authenticated using(status='published');
 drop policy if exists editorial_published_sources_public_read on public.editorial_sources;
-create policy editorial_published_sources_public_read on public.editorial_sources for select to anon,authenticated
-using(exists(select 1 from public.editorial_articles a where a.id=article_id and a.status='published'));
