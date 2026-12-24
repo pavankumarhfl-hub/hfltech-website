@@ -392,3 +392,8 @@ def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
         yield f'data: {{"type":"done","session_id":"{session_id}","run_id":"{result.run_id}"}}\n\n'
 
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# Staff-only HFL editorial engine routes.
+from .editorial_api import router as editorial_router
+app.include_router(editorial_router)
