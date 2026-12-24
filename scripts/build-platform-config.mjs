@@ -85,3 +85,7 @@ async function injectAnalytics(dir, relative = "") {
   }
 }
 await injectAnalytics(new URL("../", import.meta.url).pathname);
+
+
+// Generate SEO-friendly static pages for approved and published HFL Tech articles.
+await import("./build-editorial.mjs");
