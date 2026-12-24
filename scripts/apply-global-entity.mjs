@@ -55,7 +55,7 @@ const organization = {
 };
 
 const schemaTag = '<script type="application/ld+json">' + JSON.stringify(organization) + '</script>';
-const footerBlock = '<div class="hfl-entity-footer" style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)"><p style="margin:0 0 8px;color:#c7cbd2;font-size:12px">HFL Tech — AI Systems &amp; Workflow Automation Software | Mysuru, Karnataka, India</p><p style="margin:0;font-size:11px;color:#8a8f98"><a href="' + githubUrl + '" rel="me">GitHub profile</a> · <a href="' + founderUrl + '" rel="me">Founder LinkedIn</a></p></div>';
+const footerBlock = '<div class="hfl-entity-footer" style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)"><p style="margin:0 0 8px;color:#c7cbd2;font-size:12px">HFL Tech — AI Systems &amp; Workflow Automation Software | Mysuru, Karnataka, India</p><p style="margin:0 0 8px;font-size:11px;color:#8a8f98"><a href="' + githubUrl + '" rel="me">GitHub profile</a> · <a href="' + founderUrl + '" rel="me">Founder LinkedIn</a></p><p style="margin:0;font-size:11px;color:#8a8f98">© 2026 HFL Tech. All rights reserved.</p></div>';
 
 const pageMetadata = {
   "/": {
