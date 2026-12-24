@@ -120,3 +120,5 @@ try {
   await writeFile(sitemapPath,sitemap,"utf8");
 } catch (error) { throw new Error("Could not update the existing sitemap: "+error.message); }
 console.log("Editorial static build complete:",brand,articles.length,"published articles using the existing site header, footer and stylesheet.");
+
+// Syntax-validated editorial build entry point.
