@@ -128,7 +128,8 @@ services:
         destination: /docs
       - type: redirect
         source: /agentmesh-control.html
-        destination: /flux
+        destination: /agentmesh-control
+        status: 301
         status: 301
       - type: redirect
         source: /projects.html
@@ -414,6 +415,9 @@ services:
       - type: rewrite
         source: /agentmesh
         destination: /agentmesh.html
+      - type: rewrite
+        source: /agentmesh-control
+        destination: /agentmesh-control.html
       - type: rewrite
         source: /pricing
         destination: /pricing.html
