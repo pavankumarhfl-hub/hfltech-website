@@ -28,10 +28,18 @@ async function injectAnalytics(dir, relative = "") {
     const tags = [];
     if (!html.includes("/assets/platform-config.js")) tags.push('<script src="/assets/platform-config.js" defer></script>');
     if (!html.includes("/assets/hfl-platform.js")) tags.push('<script type="module" src="/assets/hfl-platform.js"></script>');
-    if (tags.length && html.includes("</body>")) {
-      html = html.replace("</body>", tags.join("") + "</body>");
-      await writeFile(absolute, html, "utf8");
-    }
+    if (!html.includes("/assets/unified-shell.js")) tags.push('<script src="/assets/unified-shell.js" defer></script>');
+    if (!html.includes("/assets/unified-shell.css")) html = html.replace("</head>", '<link rel="stylesheet" href="/assets/unified-shell.css"></head>');
+    html = html.replaceAll("AgentMesh", "Agent Mesh")
+      .replaceAll("privacy@hfltech.in", "/contact?topic=privacy")
+      .replaceAll("contact@hfltech.in", "/contact")
+      .replaceAll("security@hfltech.in", "/contact?topic=security")
+      .replaceAll("hflfounder@gmail.com", "/contact")
+      .replaceAll(">Leave this field empty</label>", "></label>")
+      .replaceAll("Flux AI: internal R&D · NOT A RELEASE", "Applied AI R&D")
+      .replaceAll("Flux AI research · INTERNAL R&D · NOT A RELEASE", "Applied AI R&D");
+    if (tags.length && html.includes("</body>")) html = html.replace("</body>", tags.join("") + "</body>");
+    await writeFile(absolute, html, "utf8");
   }
 }
 await injectAnalytics(new URL("../", import.meta.url).pathname);
