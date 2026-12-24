@@ -43,7 +43,7 @@ async function redirectAfterAuth(user) {
 async function oauth(provider) {
   clearError();
   if(!client){showError("Account service is not configured.");return;}
-  const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+"/auth/callback"+(nextPath?"?next="+encodeURIComponent(nextPath):"")}});
+  const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+"/auth.html"+(nextPath?"?next="+encodeURIComponent(nextPath):"")}});
   if(error)showError(error.message);
 }
 async function init() {
