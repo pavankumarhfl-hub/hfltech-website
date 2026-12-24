@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08090A">
+<title>HFL Tech | Internal Platform</title>
+<link rel="stylesheet" href="/assets/linear-grade.css">
+<link rel="stylesheet" href="/assets/hfl-admin.css">
+<script src="/assets/platform-config.js" defer></script>
+<script type="module" src="/assets/hfl-admin.js"></script>
+</head>
+<body class="admin-body">
+<header class="site-head"><div class="shell navrow"><a class="brand" href="/">HFL <span>TECH</span></a><nav class="navlinks"><a href="/">Public website</a><a href="/careers.html">Careers</a><a href="/astra-careers.html">Astra</a></nav></div></header>
+<main class="admin-shell" id="main">
+<section class="admin-intro"><span class="eyebrow">HFL TECH / INTERNAL PLATFORM</span><h1>Business operations, in one place.</h1><p class="lead">Secure workspace for sales, recruitment, projects and customer support.</p></section>
+<section id="auth-panel" class="admin-panel">
+<h2>Staff sign in</h2><p>Use your HFL Tech staff account.</p>
+<form id="login-form"><label>Email<input type="email" id="login-email" required autocomplete="username"></label><label>Password<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in ↗</button><p id="auth-status" class="field-status" aria-live="polite"></p></form>
+</section>
+<section id="workspace" hidden>
+<div class="admin-toolbar"><div><span class="eyebrow">WORKSPACE</span><h2 id="welcome-title">Overview</h2><p id="role-label" class="muted"></p></div><button id="signout" class="btn secondary">Sign out</button></div>
+<div id="kpi-grid" class="kpi-grid"></div>
+<div class="admin-grid">
+<section class="admin-panel" id="leads-panel"><div class="panel-head"><h3>Recent enquiries</h3><span class="muted">Sales pipeline</span></div><div id="leads-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="applications-panel"><div class="panel-head"><h3>Recent applications</h3><span class="muted">HFL Tech & Astra</span></div><div id="applications-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="projects-panel"><div class="panel-head"><h3>Projects</h3><span class="muted">Delivery overview</span></div><div id="projects-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="tickets-panel"><div class="panel-head"><h3>Support tickets</h3><span class="muted">Customer support</span></div><div id="tickets-table" class="table-wrap"></div></section>
+</div>
+<p id="dashboard-status" class="field-status" aria-live="polite"></p>
+</section>
+</main>
+<footer class="site-footer"><div class="shell footrow"><span>HFL Tech Internal Platform</span><span>Private workspace · <a href="/privacy">Privacy</a></span></div></footer>
+</body></html>
