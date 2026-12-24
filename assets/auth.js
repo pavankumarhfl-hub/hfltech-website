@@ -23,11 +23,22 @@ function setMode(next) {
   $("password").autocomplete=signup?"new-password":"current-password";
   history.replaceState({}, "", signup?"/signup":"/login");
 }
+async function destinationAfterAuth(user) {
+  if (nextPath) return nextPath;
+  const { data: memberships, error } = await client
+    .from("staff_memberships")
+    .select("role")
+    .eq("user_id", user.id)
+    .eq("is_active", true)
+    .limit(1);
+  if (!error && memberships?.length) return "/admin";
+  return "/portal";
+}
 async function redirectAfterAuth(user) {
   if(client) client.auth.getSession().then(({data})=>{
     if(data.session) window.HFLPlatform?.identify?.(user);
   });
-  location.replace(nextPath || "/portal");
+  location.replace(await destinationAfterAuth(user));
 }
 async function oauth(provider) {
   clearError();
@@ -38,7 +49,7 @@ async function oauth(provider) {
 async function init() {
   if(!client){showError("Account service is not configured yet.");return;}
   const {data:{session}}=await client.auth.getSession();
-  if(session?.user) { location.replace(nextPath||"/portal"); return; }
+  if(session?.user) { location.replace(await destinationAfterAuth(session.user)); return; }
   client.auth.onAuthStateChange(async(event,session)=>{
     if(session?.user && ["SIGNED_IN","TOKEN_REFRESHED"].includes(event)) {
       window.HFLPlatform?.identify?.(session.user);
