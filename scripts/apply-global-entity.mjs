@@ -94,14 +94,14 @@ const pageMetadata = {
 
 function getMeta(html, key, attr = "name") {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp('<meta\\b(?=[^>]*\\b' + attr + '=["\\']' + escaped + '["\\'])[^>]*>', "i");
+  const re = new RegExp(\`<meta\\b(?=[^>]*\\b\${attr}=["']\${escaped}["'])[^>]*>\`, "i");
   const tag = html.match(re)?.[0];
   return tag?.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
 }
 
 function upsertMeta(html, key, value, attr = "name") {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp('<meta\\b(?=[^>]*\\b' + attr + '=["\\']' + escaped + '["\\'])[^>]*>', "gi");
+  const re = new RegExp(\`<meta\\b(?=[^>]*\\b\${attr}=["']\${escaped}["'])[^>]*>\`, "i");
   const tag = '<meta ' + attr + '="' + key + '" content="' + String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">';
   if (re.test(html)) {
     re.lastIndex = 0;
