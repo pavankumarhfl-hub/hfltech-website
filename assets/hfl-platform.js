@@ -9,22 +9,49 @@ const ready = (async () => {
     });
   }
   if (config.posthogProjectToken) {
-    try {
-      const mod = await import("https://esm.sh/posthog-js@1");
-      posthog = mod.default;
-      posthog.init(config.posthogProjectToken, {
-        api_host: config.posthogApiHost || "https://us.i.posthog.com",
-        defaults: "2026-01-30",
-        capture_pageview: true,
-        capture_pageleave: true,
-        autocapture: true,
-        capture_performance: { web_vitals: true },
-      });
-    } catch (error) {
-      console.error("HFL analytics initialization failed", error);
+    const consent = localStorage.getItem("hfl_analytics_consent");
+    if (consent === "accepted") {
+      await loadPostHog();
+    } else if (consent !== "rejected") {
+      showAnalyticsConsent();
     }
   }
 })();
+async function loadPostHog() {
+  if (posthog || !config.posthogProjectToken) return;
+  try {
+    const mod = await import("https://esm.sh/posthog-js@1");
+    posthog = mod.default;
+    posthog.init(config.posthogProjectToken, {
+      api_host: config.posthogApiHost || "https://us.i.posthog.com",
+      defaults: "2026-01-30",
+      capture_pageview: true,
+      capture_pageleave: true,
+      autocapture: true,
+      capture_performance: { web_vitals: true },
+    });
+  } catch (error) {
+    console.error("HFL analytics initialization failed", error);
+  }
+}
+function showAnalyticsConsent() {
+  if (document.querySelector("#hfl-analytics-consent")) return;
+  const banner = document.createElement("aside");
+  banner.id = "hfl-analytics-consent";
+  banner.setAttribute("role", "dialog");
+  banner.setAttribute("aria-label", "Analytics preferences");
+  banner.style.cssText = "position:fixed;z-index:9999;left:18px;right:18px;bottom:18px;max-width:620px;margin-left:auto;padding:18px 20px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:#111318;color:#f7f7f7;box-shadow:0 18px 60px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif";
+  banner.innerHTML = '<strong>Help us improve HFL Tech</strong><p style="margin:6px 0 12px;color:#c4c8d0">Allow anonymous website analytics to help us understand visits and improve our pages. We do not send form details or resumes to analytics.</p><div style="display:flex;gap:9px;flex-wrap:wrap"><button type="button" data-consent="accept" style="padding:9px 14px;border:0;border-radius:8px;background:#f7f7f7;color:#111;font-weight:600">Allow analytics</button><button type="button" data-consent="reject" style="padding:9px 14px;border:1px solid #555;border-radius:8px;background:transparent;color:#f7f7f7">Reject</button><a href="/cookies" style="padding:9px 4px;color:#c4c8d0">Cookie policy</a></div>';
+  banner.addEventListener("click", async event => {
+    const button = event.target.closest("[data-consent]");
+    if (!button) return;
+    const choice = button.dataset.consent === "accept" ? "accepted" : "rejected";
+    localStorage.setItem("hfl_analytics_consent", choice);
+    banner.remove();
+    if (choice === "accepted") await loadPostHog();
+  });
+  document.body.appendChild(banner);
+}
 function capture(name, properties = {}) {
   if (posthog) posthog.capture(name, properties);
 }
