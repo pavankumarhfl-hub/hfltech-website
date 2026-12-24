@@ -59,7 +59,10 @@ def providers_status() -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
     raw = os.getenv("AGENTMESH_PROVIDERS", "").strip()
     if not raw:
-        raw = f"openai:{MODEL}:{BASE_URL}"
+        if os.getenv("GROQ_API_KEY"):
+            raw = f"groq:{os.getenv('AGENTMESH_MODEL', 'openai/gpt-oss-120b')}:https://api.groq.com/openai/v1"
+        else:
+            raw = f"openai:{MODEL}:{BASE_URL}"
     usual_keys = {"groq": "GROQ_API_KEY", "openrouter": "OPENROUTER_API_KEY", "cerebras": "CEREBRAS_API_KEY", "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
     for entry in raw.split(","):
         match = re.fullmatch(r"([^:,\s]+):(.+):(https?://.+)", entry.strip())
