@@ -77,6 +77,10 @@ async function injectAnalytics(dir, relative = "") {
       .replace(/(<a\b[^>]*href=(["'])(?!https?:\/\/)[^"']*\2[^>]*>)([\s\S]*?)(<\/a>)/gi, (match, open, quote, body, close) => open + body.replace(/\s*↗/g, "") + close)
       .replace(/(<button\b[^>]*>)([\s\S]*?)(<\/button>)/gi, (match, open, body, close) => open + body.replace(/\s*↗/g, "") + close)
       .replace(/<span class="status-pill">Systems operational<\/span>\s*·\s*/g, "");
+    // Version shared shell assets so desktop browsers cannot keep stale navigation or styles.
+    html = html
+      .replaceAll('/assets/unified-shell.js"', '/assets/unified-shell.js?v=20261224-navfix2"')
+      .replaceAll('/assets/unified-shell.css"', '/assets/unified-shell.css?v=20261224-navfix2"');
     await writeFile(absolute, html, "utf8");
   }
 }
