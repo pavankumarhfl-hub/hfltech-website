@@ -1,40 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sign In or Create Account | HFL Tech</title>
-<meta name="description" content="Access your HFL Tech account or create an account. Account pages are excluded from search indexing."><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#07090C">
-<link rel="stylesheet" href="assets/auth.css?v=20261006">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/antimatter-pages.css"><link rel="stylesheet" href="/assets/corporate-site.css"><script src="/assets/corporate-site.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell navrow"><a class="brand" href="/">HFL <span>TECH</span></a><button class="navtoggle" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav class="navlinks" id="primary-nav"><a href="/agentmesh">AgentMesh</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/engineering">Engineering</a><a href="/docs">Docs</a><a href="/company">Company</a><a class="navcta" href="/contact">Contact</a></nav></div></header>
-<main class="auth-shell">
-  <section class="auth-visual" aria-hidden="true">
-    <div class="visual-grid"></div>
-    <div class="visual-orb"></div>
-    <div class="visual-copy"><span>HFL TECH</span><h2>Intelligence, with a place to work.</h2><p>Access your HFL Tech workspace and AgentMesh services.</p></div>
-  </section>
-  <section class="auth-panel">
-    <a class="auth-brand" href="/" aria-label="HFL Tech home"><b>HFL Tech</b></a>
-    <div class="auth-card">
-      <div class="auth-head"><div class="eyebrow" id="eyebrow">WELCOME BACK</div><h1 id="title">Sign in</h1><p id="subtitle">Continue to your HFL Tech account.</p></div>
-      <div class="auth-error" id="error" role="alert" hidden></div>
-      <form id="auth-form" novalidate>
-        <div class="field" id="name-field" hidden><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="Your name"></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-        <div class="field" id="password-field"><div class="field-top"><label for="password">Password</label><a href="?mode=reset">Forgot password?</a></div><div class="password"><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="••••••••"><button type="button" id="toggle" aria-label="Show password">Show</button></div></div>
-        <div class="field" id="confirm-field" hidden><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••"></div>
-        <label class="consent" id="consent" hidden><input type="checkbox" id="agree"><span>I agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
-        <button class="primary" id="submit" type="submit">Sign in <span>→</span></button>
-      </form>
-      <div class="divider"><span>or</span></div>
-      <button class="secondary" id="google" type="button">Continue with Google</button>
-      <p class="switch" id="switch">New to HFL Tech? <a href="?mode=signup">Create an account</a></p>
-      <a class="back" href="/">← Back to HFL Tech</a>
-    </div>
-    
-  </section>
-</main>
-<script src="assets/auth.js?v=20261006" defer></script>
-<script src="/assets/immersive-site.js" defer></script><footer class="site-footer"><div class="shell footrow"><span>© 2026 HFL Tech. All rights reserved.</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookies">Cookies</a> · <a href="/refund-policy">Refund policy</a> · <a href="https://hflfoundation.in/">HFL Foundation ↗</a></span></div></footer></body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in or Create Account | HFL Tech</title>
+<meta name="description" content="Sign in or create your HFL Tech account."><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#07090C">
+<link rel="stylesheet" href="/assets/auth.css?v=20261224">
+<link rel="stylesheet" href="/assets/antimatter-pages.css"><link rel="stylesheet" href="/assets/corporate-site.css"><script src="/assets/corporate-site.js" defer></script>
+<script src="/assets/platform-config.js" defer></script><script type="module" src="/assets/hfl-platform.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell navrow"><a class="brand" href="/">HFL <span>TECH</span></a><nav class="navlinks"><a href="/services">Services</a><a href="/agentmesh">Agent Mesh</a><a href="/company">Company</a><a class="navcta" href="/">Back to website</a></nav></div></header>
+<main class="auth-shell" id="main">
+<section class="auth-visual" aria-hidden="true"><div class="visual-grid"></div><div class="visual-orb"></div><div class="visual-copy"><span>HFL TECH / ACCOUNT</span><h2>One workspace.<br>Built around your work.</h2><p>Access your projects, applications and HFL Tech services through one secure account.</p></div></section>
+<section class="auth-panel"><a class="auth-brand" href="/"><b>HFL Tech</b></a><div class="auth-card">
+<div class="auth-head"><div class="eyebrow" id="eyebrow">WELCOME BACK</div><h1 id="title">Sign in</h1><p id="subtitle">Continue to your HFL Tech workspace.</p></div>
+<div class="auth-error" id="error" role="alert" hidden></div>
+<form id="auth-form">
+<div class="field" id="name-field" hidden><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="120" placeholder="Your full name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field"><div class="field-top"><label for="password">Password</label><button type="button" id="toggle" class="text-toggle">Show</button></div><div class="password"><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div></div>
+<div class="field" id="confirm-field" hidden><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repeat password"></div>
+<label class="consent" id="consent" hidden><input type="checkbox" id="agree"><span>I agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
+<button class="primary" id="submit" type="submit">Sign in →</button></form>
+<div class="divider"><span>or continue with</span></div>
+<div class="oauth-grid"><button class="secondary" id="google" type="button"><span class="provider-mark">G</span> Google</button><button class="secondary" id="github" type="button"><span class="provider-mark">⌘</span> GitHub</button></div>
+<div class="oauth-grid unavailable"><button class="secondary" type="button" disabled title="ChatGPT does not currently provide a supported third-party identity provider">ChatGPT <small>Unavailable</small></button><button class="secondary" type="button" disabled title="Claude does not currently provide a supported third-party identity provider">Claude <small>Unavailable</small></button></div>
+<p class="provider-note">Google and GitHub sign-in become active when their OAuth credentials are configured in HFL's identity provider settings. ChatGPT and Claude are AI services, not supported third-party sign-in providers here.</p>
+<p class="switch" id="switch">New to HFL Tech? <a href="/signup">Create an account</a></p><a class="back" href="/">← Back to HFL Tech</a>
+</div></section></main>
+<script type="module" src="/assets/auth.js?v=20261224"></script>
+<footer class="site-footer"><div class="shell footrow"><span>© 2026 HFL Tech. All rights reserved.</span><span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span></div></footer></body></html>
