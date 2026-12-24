@@ -6,7 +6,7 @@
   const buttons=[...document.querySelectorAll('[data-currency]')];
   const prices=[...document.querySelectorAll('.price[data-usd]')];
   const status=document.getElementById('rate-status');
-  let currency=(navigator.language||'').toLowerCase().includes('en-in')?'INR':'USD';
+  let currency='INR';
   let rate=null, rateTime=null;
   function render(){
     prices.forEach(el=>{
