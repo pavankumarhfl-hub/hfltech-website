@@ -354,6 +354,48 @@ services:
       - type: rewrite
         source: /flux
         destination: /flux.html
+      - type: redirect
+        source: /insights/ai-internship-india-students-2026.html
+        destination: /insights/ai-internship-india-students-2026
+        status: 301
+      - type: redirect
+        source: /insights/how-to-get-ai-ml-internship-india.html
+        destination: /insights/how-to-get-ai-ml-internship-india
+        status: 301
+      - type: redirect
+        source: /insights/ai-engineer-roadmap-students-india.html
+        destination: /insights/ai-engineer-roadmap-students-india
+        status: 301
+      - type: redirect
+        source: /insights/python-for-ai-beginners-student-roadmap.html
+        destination: /insights/python-for-ai-beginners-student-roadmap
+        status: 301
+      - type: redirect
+        source: /insights/generative-ai-projects-student-portfolio.html
+        destination: /insights/generative-ai-projects-student-portfolio
+        status: 301
+      - type: redirect
+        source: /insights/cybersecurity-internship-roadmap-students.html
+        destination: /insights/cybersecurity-internship-roadmap-students
+        status: 301
+      - type: rewrite
+        source: /insights/ai-internship-india-students-2026
+        destination: /insights/ai-internship-india-students-2026/index.html
+      - type: rewrite
+        source: /insights/how-to-get-ai-ml-internship-india
+        destination: /insights/how-to-get-ai-ml-internship-india/index.html
+      - type: rewrite
+        source: /insights/ai-engineer-roadmap-students-india
+        destination: /insights/ai-engineer-roadmap-students-india/index.html
+      - type: rewrite
+        source: /insights/python-for-ai-beginners-student-roadmap
+        destination: /insights/python-for-ai-beginners-student-roadmap/index.html
+      - type: rewrite
+        source: /insights/generative-ai-projects-student-portfolio
+        destination: /insights/generative-ai-projects-student-portfolio/index.html
+      - type: rewrite
+        source: /insights/cybersecurity-internship-roadmap-students
+        destination: /insights/cybersecurity-internship-roadmap-students/index.html
       - type: rewrite
         source: /auth/callback
         destination: /auth.html
