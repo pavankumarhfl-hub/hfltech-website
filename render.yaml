@@ -124,7 +124,8 @@ services:
         destination: /docs
       - type: redirect
         source: /agentmesh-control.html
-        destination: /agentmesh
+        destination: /flux
+        status: 301
       - type: redirect
         source: /projects.html
         destination: /research
@@ -134,9 +135,11 @@ services:
       - type: redirect
         source: /roadmap.html
         destination: /research
+        status: 301
       - type: redirect
         source: /founder.html
         destination: /company
+        status: 301
       - type: redirect
         source: /privacy-policy.html
         destination: /privacy
