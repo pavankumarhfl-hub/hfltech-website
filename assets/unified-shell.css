@@ -41,3 +41,16 @@
 @media(max-width:700px){.product-page .grid{grid-template-columns:1fr;gap:0}}
 
 .preview-caption{max-width:65ch;margin:14px auto 0;color:#858c97;font-size:12px;line-height:1.6;text-align:center}
+
+
+/* Header navigation: keep the company overview in the footer, not the primary menu. */
+.hfl-unified-head .hfl-unified-nav .navlinks .navcta,
+.hfl-unified-head .hfl-unified-nav .navlinks a.navcta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:40px!important;padding:10px 18px!important;border-radius:5px!important;
+ background:#d7ff62!important;color:#101418!important;-webkit-text-fill-color:#101418!important;
+ border:1px solid #d7ff62!important;font-weight:650!important;line-height:1.2!important;
+ text-decoration:none!important;visibility:visible!important;opacity:1!important;
+}
+.hfl-unified-head .hfl-unified-nav .navlinks .navcta:hover{background:#c8f34f!important;color:#101418!important;-webkit-text-fill-color:#101418!important}
+@media(min-width:821px){.hfl-unified-head .hfl-unified-nav .navlinks{gap:clamp(16px,2vw,30px)}}
