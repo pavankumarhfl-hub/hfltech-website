@@ -338,6 +338,9 @@ services:
         source: /admin
         destination: /admin/index.html
       - type: rewrite
+        source: /portal
+        destination: /portal/index.html
+      - type: rewrite
         source: /agentmesh
         destination: /agentmesh.html
       - type: rewrite
