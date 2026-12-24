@@ -112,7 +112,7 @@ function upsertMeta(html, key, value, attr = "name") {
 
 function upsertCanonical(html, url) {
   const tag = '<link rel="canonical" href="' + url + '">';
-  const re = /<link\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/gi;
+  const re = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi;
   if (re.test(html)) {
     re.lastIndex = 0;
     return html.replace(re, tag);
@@ -129,8 +129,8 @@ function canonicalFromPath(relative) {
 }
 
 function cleanExistingSchema(html) {
-  return html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\\/script>/gi, tag => {
-    const json = tag.replace(/^<script\b[^>]*>/i, "").replace(/<\\/script>$/i, "");
+  return html.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, tag => {
+    const json = tag.replace(/^<script\b[^>]*>/i, "").replace(/<\/script>$/i, "");
     try {
       const parsed = JSON.parse(json);
       const hasOrganization = value => {
@@ -147,10 +147,10 @@ function cleanExistingSchema(html) {
 }
 
 function normalize(html, relative) {
-  const canonical = getMeta(html, "canonical", "rel") || canonicalFromPath(relative);
+  const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["'][^>]*>/i)?.[1] || canonicalFromPath(relative);
   const canonicalUrl = canonical.startsWith("http") ? canonical : "https://hfltech.in" + canonical;
   const pathname = new URL(canonicalUrl).pathname || "/";
-  const existingTitle = html.match(/<title[^>]*>([\s\S]*?)<\\/title>/i)?.[1]?.trim() || "HFL Tech | Software Engineering & AI Systems";
+  const existingTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "HFL Tech | Software Engineering & AI Systems";
   const existingDescription = getMeta(html, "description") || "HFL Tech builds software engineering and AI systems from Mysuru, Karnataka, India.";
   const selected = pageMetadata[pathname] || {};
   const title = selected.title || existingTitle;
@@ -158,7 +158,7 @@ function normalize(html, relative) {
 
   html = cleanExistingSchema(html);
   html = upsertCanonical(html, canonicalUrl);
-  html = html.replace(/<title[^>]*>[\s\S]*?<\\/title>/i, "<title>" + title.replace(/&/g, "&amp;") + "</title>");
+  html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, "<title>" + title.replace(/&/g, "&amp;") + "</title>");
 
   const common = {
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -195,9 +195,9 @@ function normalize(html, relative) {
 
   const imageAlt = "";
   html = html.replace(/<\/head>/i, schemaTag + imageAlt + "</head>");
-  html = html.replace(/©\\s*\\d{4}\\s+HFL Tech\\. All rights reserved\\./gi, "© 2026 HFL Tech. All rights reserved.");
-  if (/<footer\\b/i.test(html) && !html.includes("hfl-entity-footer")) {
-    html = html.replace(/<\\/footer>/i, footerBlock + "</footer>");
+  html = html.replace(/©\s*\d{4}\s+HFL Tech\. All rights reserved\./gi, "© 2026 HFL Tech. All rights reserved.");
+  if (/<footer\b/i.test(html) && !html.includes("hfl-entity-footer")) {
+    html = html.replace(/<\/footer>/i, footerBlock + "</footer>");
   }
   return html;
 }
