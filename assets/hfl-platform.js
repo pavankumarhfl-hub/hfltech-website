@@ -139,7 +139,7 @@ async function handleApplication(form, initiative) {
     setStatus(form,"Uploading your application securely…");
     try {
       const result = await submitApplication(form,initiative);
-      setStatus(form,`Application saved to the HFL Tech admin dashboard. Reference: ${result.reference_code}. No email was sent.`,"success");
+      setStatus(form,`Application received successfully. Your confirmation reference is ${result.reference_code}.`,"success");
       form.reset();
     } catch (error) {
       setStatus(form,error.message || "Unable to submit. Please try again.","error");
@@ -161,7 +161,7 @@ function handleContact(form) {
     setStatus(form,"Saving your enquiry to the HFL Tech dashboard…");
     try {
       const result = await submitLead(fields);
-      setStatus(form,`Your enquiry is saved in the HFL Tech admin dashboard. Reference: ${result.reference_code}. No email was sent.`,"success");
+      setStatus(form,`Your enquiry has been received. Your confirmation reference is ${result.reference_code}.`,"success");
       form.reset();
     } catch (error) {
       setStatus(form,error.message || "Unable to submit. Please try again.","error");
