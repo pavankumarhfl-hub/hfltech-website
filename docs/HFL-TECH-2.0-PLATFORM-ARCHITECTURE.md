@@ -1,6 +1,6 @@
 # HFL Tech 2.0 — Platform Architecture
 
-Status: implementation blueprint; not yet connected to a live database.
+Status: Supabase project is active; core schema, private storage buckets and public intake function are deployed. Website end-to-end QA and production wiring remain pending.
 
 ## 1. Product and system boundaries
 
@@ -134,14 +134,14 @@ Never send names, email addresses, phone numbers, CV content, passwords, access 
 
 ## 8. Setup order
 
-1. Create a Supabase project in the India region (`ap-south-1`) under the existing HFL organization, on Free for the prototype.
-2. Connect the Supabase app in ChatGPT so schema, SQL, Storage, Auth and Edge Functions can be inspected and maintained.
-3. Create a PostHog account/project and connect PostHog in ChatGPT for analytics investigation.
-4. Add/verify `hfltech.in` in Google Search Console and submit `https://hfltech.in/sitemap.xml`.
-5. Verify `hfltech.in` as a sending domain in Resend and configure SPF, DKIM and DMARC records.
-6. After the services above exist, implement SQL migrations, RLS policies, private buckets, Edge Functions, email templates and the admin/customer UI.
-7. Test with synthetic leads, test CVs and separate test accounts before any real applicant/customer data is collected.
-8. Upgrade from free hosting/storage before relying on it for production recruitment or customer documents.
+1. Supabase project `hfltech-platform` is created in the India region (`ap-south-1`) under HFL organization `Hfl. Org`.
+2. Supabase is connected in ChatGPT. Database schema, storage and Edge Functions are available for maintenance.
+3. PostHog is connected; a project named `Default project` exists but has not yet received HFL website events. Confirm that it is the intended HFL Tech analytics project before its project token is added to the site.
+4. Google Search Console access through the connected analytics service is currently blocked because its trial ended; renew that service or use Search Console directly. Verify `hfltech.in` and submit `https://hfltech.in/sitemap.xml`.
+5. Resend is connected but currently has zero verified domains. Verify `hfltech.in` as a sending domain and configure SPF, DKIM and DMARC records.
+6. Core SQL migrations, RLS policies, private buckets, public intake Edge Function, initial admin dashboard and customer portal have been created. Configure PostHog and Resend, assign the first platform owner, and finish end-to-end testing.
+7. Test with synthetic leads, test CVs and separate test accounts before any real applicant/customer data is collected. The public forms are not yet verified through a live browser submission.
+8. Upgrade from free hosting/storage before relying on it for production recruitment or customer documents. The current Render `hfltech` service still tracks `main`, has no platform environment variables and has automatic deployment disabled; PR changes are not live.
 
 ## 9. Free-tier reality
 
@@ -158,3 +158,17 @@ Free tiers are appropriate for development and an initial low-volume pilot, not 
 - Every privileged change is audited.
 - Backups, restore test, rate limits, abuse controls, email delivery monitoring and privacy notices are in place.
 - Existing volunteer-management workflows and the approved production website remain unaffected.
+
+
+## 11. Implementation status — 24 December 2026
+
+- Supabase project `hfltech-platform` is `ACTIVE_HEALTHY` in Mumbai (`ap-south-1`).
+- 22 public tables are present with RLS enabled.
+- Private Storage buckets created: `candidate-resumes` (10 MB), `lead-attachments` (20 MB), `project-files` (50 MB).
+- Edge Function `public-intake` is active (version 2). It accepts lead and recruitment submissions, validates consent and file types/sizes, uploads resumes privately, creates reference numbers and uses a database-backed IP-hash rate limit.
+- Email notifications are queued until a verified Resend domain and server-side email settings are configured.
+- Initial staff dashboard at `/admin` and customer portal at `/portal` are in the development branch.
+- Latest Supabase security/performance/health advisor check returned zero warnings.
+- No real submissions, production browser tests, customer access tests or restore tests have been performed yet.
+- The first owner account still needs to be created and assigned the `owner` role.
+- PostHog's connected `Default project` is not yet confirmed as HFL Tech's intended project; no website events have been ingested.
