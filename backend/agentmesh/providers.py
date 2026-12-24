@@ -149,7 +149,8 @@ class FallbackProvider:
                     self._logger.error("Provider %s disabled after authentication failure: %s", provider.name, str(exc))
                     self._logged.add(index)
                 self._set_state(provider.name, "disabled_after_auth_error")
-                raise exc
+                last_error = exc
+                continue
             except (ProviderRateLimited, ProviderUnavailable, ProviderTimeout) as exc:
                 last_error = exc
         if last_error:
