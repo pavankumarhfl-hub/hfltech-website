@@ -1,0 +1,21 @@
+name: Editorial API validation
+on:
+  pull_request:
+    paths:
+      - "backend/agentmesh/editorial_api.py"
+      - "backend/agentmesh/web_api.py"
+      - "supabase/migrations/**"
+      - ".github/workflows/editorial-validation.yml"
+  push:
+    branches:
+      - "feat/hfl-ai-editorial-api"
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python modules
+        run: python -m py_compile backend/agentmesh/editorial_api.py backend/agentmesh/web_api.py
