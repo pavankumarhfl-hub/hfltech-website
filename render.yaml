@@ -120,8 +120,6 @@ services:
         source: /technology.html
         destination: /engineering
       - type: redirect
-        destination: /docs
-      - type: redirect
         source: /developers.html
         destination: /docs
       - type: redirect
