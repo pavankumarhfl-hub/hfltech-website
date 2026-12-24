@@ -11,6 +11,9 @@ Hybrid: preserve the existing static multi-page public website and its establish
 - Validate the live site and Render configuration before any production change.
 
 ## Phase 1 — Commercial foundation
+- Position HFL Tech as a software engineering and technology services company.
+- Present Agent Mesh as the general-purpose AI assistant direction for everyday users and Flux as the entrepreneur/business workflow automation product direction.
+- Publish dedicated HFL Tech careers/internships and HFL Astra space-technology application pages; use clear application routes and avoid implying unverified compensation or guaranteed vacancies.
 1. Expand the service catalogue with clear deliverables, target customers, engagement process and enquiry calls to action.
 2. Keep products separate from services; accurately label AgentMesh availability and Flux AI research status.
 3. Improve project enquiry intake and lead-source attribution only after confirming the receiving API and mail delivery.
@@ -42,6 +45,12 @@ Hybrid: preserve the existing static multi-page public website and its establish
 - Separate public, customer and staff permissions.
 - Store secrets in hosting environment variables, never in source control.
 - Prefer a modular monolith initially over microservices.
+
+## Current branch work
+- Added expanded commercial service catalogue and product positioning.
+- Added `flux.html`, `careers.html` and a separate `astra-careers.html`.
+- Added careers/product routes and sitemap entries.
+- Career application forms prepare an email locally and require the applicant to attach their CV; they are not represented as server-side submissions. A proper recruitment database and staff dashboard remain future work.
 
 ## Acceptance criteria
 - Existing public routes and redirects remain intact.
