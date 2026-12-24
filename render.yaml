@@ -54,21 +54,27 @@ services:
       - type: redirect
         source: /agentmesh.html
         destination: /agentmesh
+        status: 301
       - type: redirect
         source: /pricing.html
         destination: /pricing
+        status: 301
       - type: redirect
         source: /documentation.html
         destination: /docs
+        status: 301
       - type: redirect
         source: /docs.html
         destination: /docs
+        status: 301
       - type: redirect
         source: /engineering.html
         destination: /engineering
+        status: 301
       - type: redirect
         source: /research.html
         destination: /research
+        status: 301
       - type: redirect
         source: /contact.html
         destination: /contact
@@ -130,7 +136,6 @@ services:
         source: /agentmesh-control.html
         destination: /agentmesh-control
         status: 301
-        status: 301
       - type: redirect
         source: /projects.html
         destination: /research
@@ -140,6 +145,10 @@ services:
       - type: redirect
         source: /roadmap.html
         destination: /research
+        status: 301
+      - type: redirect
+        source: /company.html
+        destination: /company
         status: 301
       - type: redirect
         source: /founder.html
