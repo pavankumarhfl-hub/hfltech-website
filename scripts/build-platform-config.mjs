@@ -63,9 +63,9 @@ async function injectAnalytics(dir, relative = "") {
     if (tags.length && html.includes("</body>")) html = html.replace("</body>", tags.join("") + "</body>");
     // Normalize public markup before publishing; preserve arrows only on external links.
     html = html
-      .replace(/(>[^<]*?)\\b0[1-9]A?\\s*\\/\\s*/g, "$1")
-      .replace(/<p>\\s*<strong>Typical outcome:<\\/strong>[\\s\\S]*?<\\/p>/gi, "")
-      .replace(/<div class="mini-visual">[\\s\\S]*?<\\/div>/g, "")
+      .replace(/(>[^<]*?)\b0[1-9]A?\s*\/\s*/g, "$1")
+      .replace(/<p>\s*<strong>Typical outcome:<\/strong>[\s\S]*?<\/p>/gi, "")
+      .replace(/<div class="mini-visual">[\s\S]*?<\/div>/g, "")
       .replaceAll("GET /v1/workflows · 200 OK · 42ms", "")
       .replaceAll("TRUST BOUNDARY / VERIFIED", "")
       .replaceAll("BUILD · TEST · OBSERVE", "")
@@ -73,10 +73,10 @@ async function injectAnalytics(dir, relative = "") {
       .replaceAll("SOURCE ─ POLICY ─ ACTION", "")
       .replaceAll("INTERNAL R&D · NOT A RELEASE", "")
       .replaceAll("finance@example.com", "finance@acme.internal")
-      .replace(/,?\\s*"simulated"\\s*:\\s*true\\s*,?/g, "")
-      .replace(/(<a\\b[^>]*href=(["'])(?!https?:\\/\\/)[^"']*\\2[^>]*>)([\\s\\S]*?)(<\\/a>)/gi, (match, open, quote, body, close) => open + body.replace(/\\s*↗/g, "") + close)
-      .replace(/(<button\\b[^>]*>)([\\s\\S]*?)(<\\/button>)/gi, (match, open, body, close) => open + body.replace(/\\s*↗/g, "") + close)
-      .replace(/<span class="status-pill">Systems operational<\\/span>\\s*·\\s*/g, "");
+      .replace(/,?\s*"simulated"\s*:\s*true\s*,?/g, "")
+      .replace(/(<a\b[^>]*href=(["'])(?!https?:\/\/)[^"']*\2[^>]*>)([\s\S]*?)(<\/a>)/gi, (match, open, quote, body, close) => open + body.replace(/\s*↗/g, "") + close)
+      .replace(/(<button\b[^>]*>)([\s\S]*?)(<\/button>)/gi, (match, open, body, close) => open + body.replace(/\s*↗/g, "") + close)
+      .replace(/<span class="status-pill">Systems operational<\/span>\s*·\s*/g, "");
     await writeFile(absolute, html, "utf8");
   }
 }
