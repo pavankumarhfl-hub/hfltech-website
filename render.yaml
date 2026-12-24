@@ -137,7 +137,8 @@ services:
         destination: https://hflfoundation.in/
       - type: redirect
         source: /astra-internships.html
-        destination: /astra-careers.html
+        destination: /astra-careers
+        status: 301
       - type: redirect
         source: /robotics.html
         destination: /404
@@ -174,7 +175,8 @@ services:
         destination: /research
       - type: redirect
         source: /flux-ai.html
-        destination: /flux.html
+        destination: /flux
+        status: 301
       - type: redirect
         source: /roadmap.html
         destination: /research
@@ -205,7 +207,8 @@ services:
 
       - type: redirect
         source: /internships.html
-        destination: /careers.html
+        destination: /careers
+        status: 301
       - type: redirect
         source: /press.html
         destination: /contact
@@ -381,6 +384,118 @@ services:
       - type: redirect
         source: /evidence.html
         destination: /evidence
+        status: 301
+      - type: redirect
+        source: /index.html
+        destination: /
+        status: 301
+      - type: redirect
+        source: /agentmesh-linear.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh-v2.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh/index.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh/runtime/index.html
+        destination: /agentmesh/runtime
+        status: 301
+      - type: redirect
+        source: /company-v2.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /company/index.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /contact-linear.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /contact-v2.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /contact/index.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /cookies/index.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /docs-linear.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /docs-v2.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /docs/index.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /engineering-linear.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /engineering-v2.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /engineering/index.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /pricing-linear.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /pricing-v2.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /pricing/index.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /privacy/index.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /research-linear.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /research-v2.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /research/index.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /services.html
+        destination: /services
+        status: 301
+      - type: redirect
+        source: /services/index.html
+        destination: /services
+        status: 301
+      - type: redirect
+        source: /terms/index.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /refund-policy/index.html
+        destination: /refund-policy
         status: 301
       - type: rewrite
         source: /website-development
