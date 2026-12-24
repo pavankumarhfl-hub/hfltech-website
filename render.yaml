@@ -36,17 +36,21 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
-        source: /website-development
-        destination: /website-development.html
+        source: /website-development.html
+        destination: /website-development
+        status: 301
       - type: redirect
-        source: /flux
-        destination: /flux.html
+        source: /flux.html
+        destination: /flux
+        status: 301
       - type: redirect
-        source: /careers
-        destination: /careers.html
+        source: /careers.html
+        destination: /careers
+        status: 301
       - type: redirect
-        source: /astra-careers
-        destination: /astra-careers.html
+        source: /astra-careers.html
+        destination: /astra-careers
+        status: 301
       - type: redirect
         source: /agentmesh.html
         destination: /agentmesh
@@ -331,6 +335,25 @@ services:
       - type: redirect
         source: /admin.html
         destination: /404
+      - type: redirect
+        source: /evidence.html
+        destination: /evidence
+        status: 301
+      - type: rewrite
+        source: /website-development
+        destination: /website-development.html
+      - type: rewrite
+        source: /careers
+        destination: /careers.html
+      - type: rewrite
+        source: /astra-careers
+        destination: /astra-careers.html
+      - type: rewrite
+        source: /evidence
+        destination: /evidence.html
+      - type: rewrite
+        source: /flux
+        destination: /flux.html
       - type: rewrite
         source: /auth/callback
         destination: /auth.html
