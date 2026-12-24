@@ -24,7 +24,7 @@ async function loadPostHog() {
     posthog = mod.default;
     posthog.init(config.posthogProjectToken, {
       api_host: config.posthogApiHost || "https://us.i.posthog.com",
-      defaults: "2026-01-30",
+      defaults: "2026-08-30",
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
@@ -54,6 +54,12 @@ function showAnalyticsConsent() {
 }
 function capture(name, properties = {}) {
   if (posthog) posthog.capture(name, properties);
+}
+function identify(user) {
+  if (posthog && user?.id) posthog.identify(user.id);
+}
+function reset() {
+  if (posthog) posthog.reset();
 }
 function statusFor(form) {
   return form.querySelector("[data-form-status]") || form.querySelector(".field-status") || form.querySelector("[aria-live]");
@@ -133,7 +139,7 @@ async function handleApplication(form, initiative) {
     setStatus(form,"Uploading your application securely…");
     try {
       const result = await submitApplication(form,initiative);
-      setStatus(form,`Application received. Reference: ${result.reference_code}. Email notification is ${result.email_status === "sent" ? "sent" : "pending email-domain setup"}.`,"success");
+      setStatus(form,`Application saved to the HFL Tech admin dashboard. Reference: ${result.reference_code}. No email was sent.`,"success");
       form.reset();
     } catch (error) {
       setStatus(form,error.message || "Unable to submit. Please try again.","error");
@@ -152,17 +158,17 @@ function handleContact(form) {
       website:d.get("website") || ""
     };
     setBusy(form,true,"Submitting securely…");
-    setStatus(form,"Sending your enquiry securely…");
+    setStatus(form,"Saving your enquiry to the HFL Tech dashboard…");
     try {
       const result = await submitLead(fields);
-      setStatus(form,`Enquiry received. Reference: ${result.reference_code}. Email notification is ${result.email_status === "sent" ? "sent" : "pending email-domain setup"}.`,"success");
+      setStatus(form,`Your enquiry is saved in the HFL Tech admin dashboard. Reference: ${result.reference_code}. No email was sent.`,"success");
       form.reset();
     } catch (error) {
       setStatus(form,error.message || "Unable to submit. Please try again.","error");
     } finally { setBusy(form,false); }
   });
 }
-window.HFLPlatform = { ready, getClient:()=>supabase, submitLead, capture };
+window.HFLPlatform = { ready, getClient:()=>supabase, submitLead, capture, identify, reset };
 document.addEventListener("DOMContentLoaded", () => {
   const contact = document.querySelector("#contact-form");
   if (contact) handleContact(contact);
