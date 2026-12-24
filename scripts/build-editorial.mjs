@@ -165,7 +165,11 @@ function indexPage() {
 
 const outDir = path.join(root, config.folder);
 await mkdir(outDir, { recursive: true });
-for (const article of articles) await writeFile(path.join(outDir, article.slug + "/index.html"), articlePage(article), "utf8");
+for (const article of articles) {
+  const articleDir = path.join(outDir, article.slug);
+  await mkdir(articleDir, { recursive: true });
+  await writeFile(path.join(articleDir, "index.html"), articlePage(article), "utf8");
+}
 await writeFile(path.join(outDir,"index.html"),indexPage(),"utf8");
 
 const sitemapPath = path.join(root,"sitemap.xml");
