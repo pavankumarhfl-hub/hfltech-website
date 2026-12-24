@@ -29,6 +29,9 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
+        source: /website-development
+        destination: /website-development.html
+      - type: redirect
         source: /flux
         destination: /flux.html
       - type: redirect
