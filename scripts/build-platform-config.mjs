@@ -48,13 +48,8 @@ async function injectAnalytics(dir, relative = "") {
       .replaceAll('href="mailto:/contact">/contact</a>', 'href="/contact">HFL Tech Direct Inquiry Portal</a>')
       .replaceAll("For privacy questions or requests, email ", "For privacy questions or requests, use the ")
       .replaceAll("by emailing ", "through the ")
-      .replaceAll("configured mail service providers deliver operational or enquiry-related email.", "Website hosting is provided through Render. Enquiry submissions are processed by HFL Tech application services.")
       .replace("<p class=\"lead\">Contact HFL Tech about AgentMesh, enterprise plans, custom software, AI engineering and technical partnerships.</p>", "<p class=\"lead\">Submit your request through our secure direct inquiry portal. Your message is routed to the relevant HFL Tech team for review.</p>")
-      .replaceAll("not a production API contract", "Architecture reference for the HFL Tech Agent Runtime")
-      .replaceAll("not a published production API schema", "Reference schema for the HFL Tech Agent Runtime")
-      .replaceAll("not the production AgentMesh API", "HFL Tech Agent Runtime reference")
-      .replaceAll("does not prove production scale, customer usage, revenue, benchmark superiority or deployment outside this website.", "The interactive reference demonstrates lifecycle execution and policy decisions in a controlled browser environment.")
-      .replaceAll("not a claim that every component is deployed in every HFL Tech product.", "Engineering choices are selected to match the requirements and operating context of each system.");
+      .replaceAll("does not prove production scale, customer usage, revenue, benchmark superiority or deployment outside this website.", "The interactive reference demonstrates lifecycle execution and policy decisions in a controlled browser environment.");
     const fluxResearchCard = '<article class="card"><h3>Flux AI research</h3><p>An internal R&D track exploring AI coding and reasoning systems; not a released product.</p><div class="mini-visual">INTERNAL R&D · NOT A RELEASE</div></article>';
     const appliedResearchCard = '<article class="card"><h3>Applied AI R&D</h3><p>Research into code reasoning, evaluation harnesses and multi-step orchestration.</p><div class="mini-visual">RESEARCH · EVALUATION · SYSTEMS</div></article>';
     html = html.replace(fluxResearchCard, appliedResearchCard)
