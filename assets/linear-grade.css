@@ -14,3 +14,6 @@
 .hfl-revealed{opacity:1;transform:translate3d(0,0,0)}
 .hfl-scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:9999;pointer-events:none;background:linear-gradient(90deg,#7c83ff,#a5a6ff);transform:scaleX(0);transform-origin:left center;box-shadow:0 0 12px #7c83ff66}
 @media(prefers-reduced-motion:reduce){.hfl-reveal{opacity:1;transform:none;transition:none;will-change:auto}.hfl-scroll-progress{display:none}}
+
+/* Public contact page: one focused column, no internal operations panel. */
+.contact-form-wrap{width:min(100%,680px);margin-inline:auto}.contact-form-wrap form{width:100%}

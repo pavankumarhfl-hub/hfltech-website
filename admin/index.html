@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08090A">
+<title>HFL Tech | Internal Platform</title>
+<link rel="stylesheet" href="/assets/linear-grade.css">
+<link rel="stylesheet" href="/assets/hfl-admin.css">
+<script src="/assets/platform-config.js" defer></script>
+<script type="module" src="/assets/hfl-admin.js"></script>
+<script type="module" src="/assets/hfl-editorial-admin.js"></script>
+</head>
+<body class="admin-body">
+<header class="site-head"><div class="shell navrow"><a class="brand" href="/">HFL <span>TECH</span></a><nav class="navlinks"><a href="/">Public website</a><a href="/careers.html">Careers</a><a href="/astra-careers.html">Astra</a></nav></div></header>
+<main class="admin-shell" id="main">
+<section class="admin-intro"><span class="eyebrow">HFL TECH / INTERNAL PLATFORM</span><h1>Business operations, in one place.</h1><p class="lead">Secure workspace for sales, recruitment, projects and customer support.</p></section>
+<section id="auth-panel" class="admin-panel">
+<h2>Staff sign in</h2><p>Use your HFL Tech staff account.</p>
+<form id="login-form"><label>Email<input type="email" id="login-email" required autocomplete="username"></label><label>Password<input type="password" id="login-password" required autocomplete="current-password"></label><button class="btn" type="submit">Sign in with email ↗</button><button class="btn secondary" id="admin-google" type="button">Continue with Google</button><p id="auth-status" class="field-status" aria-live="polite"></p></form>
+</section>
+<section id="workspace" hidden>
+<div class="admin-toolbar"><div><span class="eyebrow">WORKSPACE</span><h2 id="welcome-title">Overview</h2><p id="role-label" class="muted"></p></div><button id="signout" class="btn secondary">Sign out</button></div>
+<div id="kpi-grid" class="kpi-grid"></div>
+<section class="admin-panel" id="editorial-panel" hidden>
+<div class="panel-head"><div><h3>AI Editorial Engine</h3><span class="muted">HFL Tech Insights · HFL Foundation News</span></div></div>
+<p class="muted">Create evidence-led drafts. Two source notes are required. Every AI draft needs human approval before publishing.</p>
+<form id="editorial-form" class="editorial-form">
+<label>Website<select id="editorial-brand"><option value="hfl_tech">HFL Tech</option><option value="hfl_foundation">HFL Foundation</option></select></label>
+<label>Article topic<input id="editorial-topic" required minlength="8" maxlength="240" placeholder="What should the article cover?"></label>
+<label>Focus keyword<input id="editorial-keyword" maxlength="100" placeholder="Optional SEO keyword"></label>
+<div class="editorial-source-grid">
+<label>Source 1 URL<input id="editorial-url1" type="url" required placeholder="https://..."></label>
+<label>Source 1 title<input id="editorial-title1" required placeholder="Source title"></label>
+<label>Source 1 evidence notes<textarea id="editorial-notes1" required minlength="25" rows="3" placeholder="Summarise the facts this source supports."></textarea></label>
+<label>Source 2 URL<input id="editorial-url2" type="url" required placeholder="https://..."></label>
+<label>Source 2 title<input id="editorial-title2" required placeholder="Source title"></label>
+<label>Source 2 evidence notes<textarea id="editorial-notes2" required minlength="25" rows="3" placeholder="Summarise the facts this source supports."></textarea></label>
+</div><button class="btn" type="submit">Generate editorial draft</button><p id="editorial-status" class="field-status" aria-live="polite"></p>
+</form><div class="panel-head"><h3>Editorial queue</h3><button class="btn secondary" id="editorial-refresh" type="button">Refresh</button></div><div id="editorial-articles" class="table-wrap"></div>
+</section>
+<section class="admin-panel" id="inbox-panel"><div class="panel-head"><h3>Unified inbox</h3><span class="muted">Every website enquiry and application · stored in HFL dashboard only</span></div><div id="inbox-table" class="table-wrap"></div></section>
+<section class="admin-panel analytics-panel"><div class="panel-head"><h3>Website analytics</h3><span class="muted">Traffic, pages, sessions and referrers</span></div><p>Live visitor analytics are collected through the HFL Tech analytics project after a visitor opts in. Open the analytics dashboard to inspect page views, sessions, traffic sources and device data.</p><a class="btn secondary" href="https://us.posthog.com/project/842063/dashboard/2553324" target="_blank" rel="noopener">Open HFL Tech analytics ↗</a></section>
+<div class="admin-grid">
+<section class="admin-panel" id="leads-panel"><div class="panel-head"><h3>Recent enquiries</h3><span class="muted">Sales pipeline</span></div><div id="leads-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="applications-panel"><div class="panel-head"><h3>Recent applications</h3><span class="muted">HFL Tech & Astra</span></div><div id="applications-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="projects-panel"><div class="panel-head"><h3>Projects</h3><span class="muted">Delivery overview</span></div><div id="projects-table" class="table-wrap"></div></section>
+<section class="admin-panel" id="tickets-panel"><div class="panel-head"><h3>Support tickets</h3><span class="muted">Customer support</span></div><div id="tickets-table" class="table-wrap"></div></section><section class="admin-panel" id="billing-panel"><div class="panel-head"><h3>Subscriptions & billing</h3><span class="muted">Finance operations</span></div><div id="billing-table" class="table-wrap"></div></section><section class="admin-panel" id="usage-panel"><div class="panel-head"><h3>Agent Mesh usage</h3><span class="muted">Recorded model activity</span></div><div id="usage-table" class="table-wrap"></div></section>
+</div>
+<p id="dashboard-status" class="field-status" aria-live="polite"></p>
+</section>
+</main>
+<footer class="site-footer"><div class="shell footrow"><span>HFL Tech Internal Platform</span><span>Private workspace · <a href="/privacy">Privacy</a></span></div></footer>
+</body></html>

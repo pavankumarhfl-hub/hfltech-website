@@ -1,124 +1,92 @@
-const API = window.HFL_AUTH_API || "https://agentmesh-hfltech-api.onrender.com";
-const PUBLIC_ACCOUNT_ACCESS_ENABLED = false;
-const qs = new URLSearchParams(location.search);
-let mode = qs.get("mode") || "login";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const cfg = window.HFL_PLATFORM_CONFIG || {};
+const client = cfg.supabaseUrl && cfg.supabasePublishableKey
+  ? createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, { auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true} })
+  : null;
 const $ = id => document.getElementById(id);
-const form = $("auth-form"), nameField = $("name-field"), confirmField = $("confirm-field"), consent = $("consent"), title = $("title"), subtitle = $("subtitle"), eyebrow = $("eyebrow"), submit = $("submit"), switcher = $("switch"), error = $("error"), password = $("password"), toggle = $("toggle"), google = $("google");
-
-function render() {
-  const signup = mode === "signup", reset = mode === "reset";
-  nameField.hidden = !signup;
-  confirmField.hidden = !signup;
-  consent.hidden = !signup;
-  $("password-field").hidden = reset;
-  google.hidden = reset;
-  eyebrow.textContent = signup ? "GET STARTED" : reset ? "ACCOUNT RECOVERY" : "WELCOME BACK";
-  title.textContent = signup ? "Create your account" : reset ? "Reset your password" : "Sign in";
-  subtitle.textContent = signup ? "Create an account for HFL Tech services." : reset ? "Enter your email and we’ll send recovery instructions." : "Continue to your HFL Tech account.";
-  submit.innerHTML = (signup ? "Create account" : reset ? "Send reset link" : "Sign in") + ' <span>→</span>';
-  switcher.innerHTML = reset ? 'Remember your password? <a href="?mode=login">Sign in</a>' : signup ? 'Already have an account? <a href="?mode=login">Sign in</a>' : 'New to HFL Tech? <a href="?mode=signup">Create an account</a>';
-  document.title = (signup ? "Create account" : reset ? "Reset password" : "Sign in") + " — HFL Tech";
-  if (!PUBLIC_ACCOUNT_ACCESS_ENABLED) {
-    form.hidden = true;
-    google.hidden = true;
-    document.querySelector(".divider").hidden = true;
-    title.textContent = "Early access is invite-only";
-    subtitle.textContent = "Public account creation and sign-in will open after persistent account storage and recovery are production-ready.";
-    eyebrow.textContent = "EARLY ACCESS";
-    switcher.hidden = false;
-    switcher.innerHTML = 'Request early access through <a href="contact.html?topic=early-access">HFL Tech contact</a>.';
-    document.title = "Request Early Access — HFL Tech";
-  }
+const params = new URLSearchParams(location.search);
+let mode = params.get("mode") || (location.pathname === "/signup" ? "signup" : "login");
+const nextPath = (() => { const n=params.get("next"); return n && n.startsWith("/") && !n.startsWith("//") ? n : ""; })();
+const showError = msg => { const el=$("error"); el.textContent=msg; el.hidden=false; };
+const clearError = () => { $("error").hidden=true; $("error").textContent=""; };
+function setMode(next) {
+  mode=next;
+  const signup=mode==="signup";
+  $("name-field").hidden=!signup;
+  $("confirm-field").hidden=!signup;
+  $("consent").hidden=!signup;
+  $("title").textContent=signup?"Create your account":"Sign in";
+  $("eyebrow").textContent=signup?"GET STARTED":"WELCOME BACK";
+  $("subtitle").textContent=signup?"Create an HFL Tech account using your email and password.":"Continue to your HFL Tech workspace.";
+  $("submit").textContent=signup?"Create account →":"Sign in →";
+  $("switch").innerHTML=signup?'Already registered? <a href="/login">Sign in</a>':'New to HFL Tech? <a href="/signup">Create an account</a>';
+  $("password").autocomplete=signup?"new-password":"current-password";
+  history.replaceState({}, "", signup?"/signup":"/login");
 }
-
-function showError(msg) { error.textContent = msg; error.hidden = false; }
-function clearError() { error.hidden = true; error.textContent = ""; }
-
-toggle.onclick = () => { password.type = password.type === "password" ? "text" : "password"; toggle.textContent = password.type === "password" ? "Show" : "Hide"; };
-
-async function request(path, payload) {
-  const response = await fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.detail || data.error || "Unable to complete the request.");
-  return data;
+async function destinationAfterAuth(user) {
+  if (nextPath) return nextPath;
+  const { data: memberships, error } = await client
+    .from("staff_memberships")
+    .select("role")
+    .eq("user_id", user.id)
+    .eq("is_active", true)
+    .limit(1);
+  if (!error && memberships?.length) return "/admin";
+  return "/portal";
 }
-
-form.onsubmit = async e => {
-  e.preventDefault(); clearError();
-  const email = $("email").value.trim(), pw = password.value;
-  if (!email || !email.includes("@")) return showError("Enter a valid email address.");
-  if (mode !== "reset" && pw.length < 8) return showError("Password must be at least 8 characters.");
-  if (mode === "signup" && pw !== $("confirm").value) return showError("Passwords do not match.");
-  if (mode === "signup" && !$("agree").checked) return showError("Please accept the terms to continue.");
-  submit.disabled = true;
-  try {
-    const endpoint = mode === "signup" ? "/auth/signup" : mode === "reset" ? "/auth/reset" : "/auth/login";
-    const payload = mode === "signup" ? { name: $("name").value.trim(), email, password: pw } : { email, ...(mode !== "reset" ? { password: pw } : {}) };
-    const data = await request(endpoint, payload);
-    if (mode === "reset") {
-      title.textContent = "Request received";
-      subtitle.textContent = "If an account exists for that address, recovery instructions will be provided when email delivery is enabled.";
-      form.hidden = true; google.hidden = true; $(".divider").hidden = true; switcher.hidden = true;
-      return;
-    }
-    sessionStorage.setItem("hfltech_session", data.token);
-    location.href = data.redirect || "account.html";
-  } catch (err) { showError(err.message); }
-  finally { submit.disabled = false; }
-};
-
-function loadGoogleScript() {
-  return new Promise((resolve, reject) => {
-    if (window.google?.accounts?.id) return resolve();
-    const script = document.createElement("script");
-    script.src = "https://accounts.google.com/gsi/client";
-    script.async = true;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("Google sign-in could not be loaded. Check your connection and try again."));
-    document.head.appendChild(script);
+async function redirectAfterAuth(user) {
+  if(client) client.auth.getSession().then(({data})=>{
+    if(data.session) window.HFLPlatform?.identify?.(user);
   });
+  location.replace(await destinationAfterAuth(user));
 }
-
-async function googleSignIn() {
+async function oauth(provider) {
   clearError();
-  google.disabled = true;
-  google.textContent = "Connecting to Google…";
-  try {
-    const configResponse = await fetch(API + "/auth/google/config", { headers: { Accept: "application/json" } });
-    const config = await configResponse.json().catch(() => ({}));
-    if (!configResponse.ok || !config.enabled || !config.client_id) throw new Error("Google sign-in is not configured on HFL Tech yet.");
-    await loadGoogleScript();
-    window.google.accounts.id.initialize({
-      client_id: config.client_id,
-      callback: async response => {
-        try {
-          const data = await request("/auth/google/verify", { credential: response.credential });
-          sessionStorage.setItem("hfltech_session", data.token);
-          location.href = data.redirect || "account.html";
-        } catch (err) {
-          showError(err.message);
-          google.disabled = false;
-          google.textContent = "Continue with Google";
-        }
-      },
-      auto_select: false,
-      cancel_on_tap_outside: true,
-      use_fedcm_for_button: true
-    });
-    google.textContent = "Choose your Google account";
-    window.google.accounts.id.prompt(notification => {
-      if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-        showError("Google account selection was unavailable. Please try again or use email and password.");
-        google.disabled = false;
-        google.textContent = "Continue with Google";
-      }
-    });
-  } catch (err) {
-    showError(err.message);
-    google.disabled = false;
-    google.textContent = "Continue with Google";
-  }
+  if(!client){showError("Account service is not configured.");return;}
+  const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+"/auth.html"+(nextPath?"?next="+encodeURIComponent(nextPath):"")}});
+  if(error)showError(error.message);
 }
-
-google.onclick = googleSignIn;
-render();
+async function init() {
+  if(!client){showError("Account service is not configured. Please contact HFL Tech support.");return;}
+  try {
+    const {data:{session}}=await client.auth.getSession();
+    if(session?.user) { location.replace(await destinationAfterAuth(session.user)); return; }
+  } catch (error) {
+    // A failed session lookup must not prevent the sign-in form from being usable.
+    showError("We could not restore your existing session. You can still sign in below.");
+  }
+  client.auth.onAuthStateChange(async(event,session)=>{
+    if(session?.user && ["SIGNED_IN","TOKEN_REFRESHED"].includes(event)) {
+      window.HFLPlatform?.identify?.(session.user);
+    }
+  });
+  $("auth-form").addEventListener("submit",async e=>{
+    e.preventDefault();clearError();
+    const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+    if(!email||password.length<8){showError("Enter a valid email and a password with at least 8 characters.");return;}
+    const button=$("submit");button.disabled=true;button.textContent=mode==="signup"?"Creating account…":"Signing in…";
+    try{
+      if(mode==="signup"){
+        if(!cfg.emailSignupWithoutConfirmation){
+          throw new Error("Email sign-up is paused to prevent any authentication emails. HFL must first turn off email confirmations in Supabase Auth; email/password login remains available.");
+        }
+        if(password!==$("confirm").value)throw new Error("Passwords do not match.");
+        if(!$("agree").checked)throw new Error("Please accept the Terms and Privacy Policy.");
+        const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:$("name").value.trim()}}});
+        if(error)throw error;
+        if(!data.session)throw new Error("Account created, but Supabase is still requiring email confirmation. No confirmation email was sent by this page. Contact the HFL administrator to activate the account.");
+        await redirectAfterAuth(data.user);
+      } else {
+        const {data,error}=await client.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        await redirectAfterAuth(data.user);
+      }
+    }catch(err){showError(err.message||"Unable to complete sign-in.");}
+    finally{button.disabled=false;button.textContent=mode==="signup"?"Create account →":"Sign in →";}
+  });
+  $("google").addEventListener("click",()=>oauth("google"));
+  $("github").addEventListener("click",()=>oauth("github"));
+  $("toggle").addEventListener("click",()=>{const p=$("password");p.type=p.type==="password"?"text":"password";$("toggle").textContent=p.type==="password"?"Show":"Hide";});
+  setMode(mode);
+}
+document.addEventListener("DOMContentLoaded",init);

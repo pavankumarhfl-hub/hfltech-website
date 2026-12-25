@@ -2,13 +2,20 @@ services:
   - type: web
     name: hfltech
     runtime: static
-    buildCommand: ""
+    branch: hfltech-2-0-commercial-foundation
+    autoDeploy: true
+    buildCommand: "node scripts/build-platform-config.mjs"
     staticPublishPath: .
+    envVars:
+      - key: POSTHOG_PROJECT_TOKEN
+        sync: false
+      - key: HFL_EMAIL_SIGNUP_NO_CONFIRM
+        value: "false"
     pullRequestPreviewsEnabled: false
     headers:
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://esm.sh https://*.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://agentmesh-hfltech-api.onrender.com https://*.supabase.co https://*.posthog.com https://us.i.posthog.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Frame-Options
         value: DENY
@@ -29,181 +36,265 @@ services:
         value: "public, max-age=86400"
     routes:
       - type: redirect
+        source: /website-development.html
+        destination: /website-development
+        status: 301
+      - type: redirect
+        source: /flux.html
+        destination: /flux
+        status: 301
+      - type: redirect
+        source: /careers.html
+        destination: /careers
+        status: 301
+      - type: redirect
+        source: /astra-careers.html
+        destination: /astra-careers
+        status: 301
+      - type: redirect
         source: /agentmesh.html
         destination: /agentmesh
+        status: 301
       - type: redirect
         source: /pricing.html
         destination: /pricing
+        status: 301
       - type: redirect
         source: /documentation.html
         destination: /docs
+        status: 301
       - type: redirect
         source: /docs.html
         destination: /docs
+        status: 301
       - type: redirect
         source: /engineering.html
         destination: /engineering
+        status: 301
       - type: redirect
         source: /research.html
         destination: /research
+        status: 301
       - type: redirect
         source: /contact.html
         destination: /contact
-      - type: redirect
-        source: /education.html
         status: 301
+      - type: redirect
+        source: /privacy.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /privacy-v2.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /terms.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /terms-v2.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /cookies.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /cookies-v2.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /refund-policy.html
+        destination: /refund-policy
+        status: 301
+      - type: redirect
+        source: /refund-v2.html
+        destination: /refund-policy
+        status: 301
+      - type: redirect
+        status: 301
+        source: /education.html
         destination: https://hflfoundation.in/education
       - type: redirect
-        source: /volunteer.html
         status: 301
+        source: /volunteer.html
         destination: https://hflfoundation.in/volunteer
       - type: redirect
         source: /volunteer
         destination: https://hflfoundation.in/volunteer
       - type: redirect
+        status: 301
         source: /cyber.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
+        status: 301
         source: /ecosystem.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
+        status: 301
         source: /blog-hfl-ecosystem.html
-        status: 301
         destination: https://hflfoundation.in/
       - type: redirect
+        status: 301
         source: /foundation.html
         destination: https://hflfoundation.in/
       - type: redirect
+        status: 301
         source: /community.html
         destination: https://hflfoundation.in/
       - type: redirect
         source: /astra-internships.html
-        destination: /404
+        destination: /astra-careers
+        status: 301
       - type: redirect
-        source: /astra-careers.html
-        destination: /404
-      - type: redirect
+        status: 301
         source: /robotics.html
         destination: /404
       - type: redirect
         source: /robotics
         destination: /404
       - type: redirect
+        status: 301
         source: /hfl-astra-space-technologies.html
         destination: /404
       - type: redirect
+        status: 301
         source: /astra-satellite-systems.html
         destination: /404
       - type: redirect
+        status: 301
         source: /astra-launch-systems.html
         destination: /404
       - type: redirect
+        status: 301
         source: /astra-mission-software.html
         destination: /404
       - type: redirect
+        status: 301
         source: /solutions.html
         destination: /services
       - type: redirect
-        source: /technology.html
         status: 301
+        source: /technology.html
         destination: /engineering
       - type: redirect
-        source: /docs.html
-        destination: /docs
-      - type: redirect
+        status: 301
         source: /developers.html
         destination: /docs
       - type: redirect
         source: /agentmesh-control.html
+        destination: /agentmesh-control
         status: 301
-        destination: /agentmesh
       - type: redirect
-        source: /projects.html
         status: 301
+        source: /projects.html
         destination: /research
       - type: redirect
         source: /flux-ai.html
-        destination: /research
+        destination: /flux
+        status: 301
       - type: redirect
         source: /roadmap.html
-        status: 301
         destination: /research
+        status: 301
+      - type: redirect
+        source: /company.html
+        destination: /company
+        status: 301
       - type: redirect
         source: /founder.html
-        status: 301
         destination: /company
+        status: 301
       - type: redirect
+        status: 301
         source: /privacy-policy.html
         destination: /privacy
       - type: redirect
         source: /privacy-policy/
         destination: /privacy
       - type: redirect
+        status: 301
         source: /blog.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-agentmesh.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-ai-agents.html
         destination: /research
-      - type: redirect
-        source: /careers.html
-        destination: /company
+
       - type: redirect
         source: /internships.html
-        destination: /company
+        destination: /careers
+        status: 301
       - type: redirect
+        status: 301
         source: /press.html
         destination: /contact
       - type: redirect
+        status: 301
         source: /investors.html
         destination: /contact
       - type: redirect
+        status: 301
         source: /trust-center.html
         destination: /engineering
       - type: redirect
+        status: 301
         source: /security.html
         destination: /engineering
       - type: redirect
+        status: 301
         source: /changelog.html
         destination: /agentmesh
       - type: redirect
+        status: 301
         source: /status.html
         destination: /agentmesh
       - type: redirect
+        status: 301
         source: /now.html
         destination: /company
       - type: redirect
+        status: 301
         source: /achievements.html
         destination: /company
       - type: redirect
+        status: 301
         source: /agentmesh-context.html
         destination: /docs
       - type: redirect
+        status: 301
         source: /agentmesh-orchestrate.html
         destination: /docs
       - type: redirect
+        status: 301
         source: /agentmesh-evaluate.html
         destination: /docs
       - type: redirect
+        status: 301
         source: /enterprise.html
         destination: /contact
       - type: redirect
+        status: 301
         source: /competitive-landscape.html
         destination: /research
       - type: redirect
+        status: 301
         source: /benchmarks.html
         destination: /research
       - type: redirect
+        status: 301
         source: /insights.html
         destination: /research
       - type: redirect
+        status: 301
         source: /product-directory.html
         destination: /agentmesh
       - type: redirect
+        status: 301
         source: /about-pavan-kumar-bn.html
         destination: /company
       - type: redirect
@@ -213,126 +304,355 @@ services:
         source: /education
         destination: https://hflfoundation.in/education
       - type: redirect
+        status: 301
         source: /blog-ai-agent-architecture.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-ai-ml-project-portfolio-students.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-ai-robotics-engineering-principles.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-cybersecurity-basics.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-cybersecurity-portfolio-projects-students.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-engineering-internships-student-guide.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-ground-stations-telemetry.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-hfl-astra-engineering-roadmap.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-hfl-astra-explained.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-hfl-astra-space-roadmap.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-hfl-careers-how-to-apply.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-hfl-careers-technical-portfolio.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-indian-private-space-sector-explained.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-rocket-guidance-navigation-control.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-rocket-launch-sequence-explained.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-rocket-reusability-explained.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-rocket-systems-engineering.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-rocket-vs-satellite-space-systems.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-bus-vs-payload.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-communications-basics.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-data-agriculture-disaster-management.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-data-earth-observation-india.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-design-requirements-verification.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-mission-basics.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-orbit-types-explained.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-satellite-power-systems.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-space-mission-software-telemetry.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-space-technology-careers-students-india.html
         destination: /research
       - type: redirect
+        status: 301
         source: /blog-space-technology-roadmap-stages.html
         destination: /research
       - type: redirect
+        status: 301
         source: /company-directory.html
         destination: /company
       - type: redirect
+        status: 301
         source: /ecosystem-directory.html
         destination: https://hflfoundation.in/
       - type: redirect
+        status: 301
         source: /trust-directory.html
         destination: /engineering
       - type: redirect
+        status: 301
         source: /volunteer-verification.html
         destination: https://hflfoundation.in/volunteer
       - type: redirect
+        status: 301
         source: /indias-first-super-intelligent-system.html
         destination: /research
 
       - type: redirect
+        status: 301
         source: /privacy-policy/index.html
         destination: /privacy
       - type: redirect
+        status: 301
         source: /legal/acceptable-use.html
         destination: /terms
       - type: redirect
+        status: 301
         source: /legal/cookies.html
         destination: /cookies
       - type: redirect
+        status: 301
         source: /admin.html
         destination: /404
+      - type: redirect
+        source: /evidence.html
+        destination: /evidence
+        status: 301
+      - type: redirect
+        source: /index.html
+        destination: /
+        status: 301
+      - type: redirect
+        source: /agentmesh-linear.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh-v2.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh/index.html
+        destination: /agentmesh
+        status: 301
+      - type: redirect
+        source: /agentmesh/runtime/index.html
+        destination: /agentmesh/runtime
+        status: 301
+      - type: redirect
+        source: /company-v2.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /company/index.html
+        destination: /company
+        status: 301
+      - type: redirect
+        source: /contact-linear.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /contact-v2.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /contact/index.html
+        destination: /contact
+        status: 301
+      - type: redirect
+        source: /cookies/index.html
+        destination: /cookies
+        status: 301
+      - type: redirect
+        source: /docs-linear.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /docs-v2.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /docs/index.html
+        destination: /docs
+        status: 301
+      - type: redirect
+        source: /engineering-linear.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /engineering-v2.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /engineering/index.html
+        destination: /engineering
+        status: 301
+      - type: redirect
+        source: /pricing-linear.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /pricing-v2.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /pricing/index.html
+        destination: /pricing
+        status: 301
+      - type: redirect
+        source: /privacy/index.html
+        destination: /privacy
+        status: 301
+      - type: redirect
+        source: /research-linear.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /research-v2.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /research/index.html
+        destination: /research
+        status: 301
+      - type: redirect
+        source: /services.html
+        destination: /services
+        status: 301
+      - type: redirect
+        source: /services/index.html
+        destination: /services
+        status: 301
+      - type: redirect
+        source: /terms/index.html
+        destination: /terms
+        status: 301
+      - type: redirect
+        source: /refund-policy/index.html
+        destination: /refund-policy
+        status: 301
+      - type: rewrite
+        source: /website-development
+        destination: /website-development.html
+      - type: rewrite
+        source: /careers
+        destination: /careers.html
+      - type: rewrite
+        source: /astra-careers
+        destination: /astra-careers.html
+      - type: rewrite
+        source: /evidence
+        destination: /evidence.html
+      - type: rewrite
+        source: /flux
+        destination: /flux.html
+      - type: redirect
+        source: /insights/ai-internship-india-students-2026.html
+        destination: /insights/ai-internship-india-students-2026
+        status: 301
+      - type: redirect
+        source: /insights/how-to-get-ai-ml-internship-india.html
+        destination: /insights/how-to-get-ai-ml-internship-india
+        status: 301
+      - type: redirect
+        source: /insights/ai-engineer-roadmap-students-india.html
+        destination: /insights/ai-engineer-roadmap-students-india
+        status: 301
+      - type: redirect
+        source: /insights/python-for-ai-beginners-student-roadmap.html
+        destination: /insights/python-for-ai-beginners-student-roadmap
+        status: 301
+      - type: redirect
+        source: /insights/generative-ai-projects-student-portfolio.html
+        destination: /insights/generative-ai-projects-student-portfolio
+        status: 301
+      - type: redirect
+        source: /insights/cybersecurity-internship-roadmap-students.html
+        destination: /insights/cybersecurity-internship-roadmap-students
+        status: 301
+      - type: rewrite
+        source: /insights/ai-internship-india-students-2026
+        destination: /insights/ai-internship-india-students-2026/index.html
+      - type: rewrite
+        source: /insights/how-to-get-ai-ml-internship-india
+        destination: /insights/how-to-get-ai-ml-internship-india/index.html
+      - type: rewrite
+        source: /insights/ai-engineer-roadmap-students-india
+        destination: /insights/ai-engineer-roadmap-students-india/index.html
+      - type: rewrite
+        source: /insights/python-for-ai-beginners-student-roadmap
+        destination: /insights/python-for-ai-beginners-student-roadmap/index.html
+      - type: rewrite
+        source: /insights/generative-ai-projects-student-portfolio
+        destination: /insights/generative-ai-projects-student-portfolio/index.html
+      - type: rewrite
+        source: /insights/cybersecurity-internship-roadmap-students
+        destination: /insights/cybersecurity-internship-roadmap-students/index.html
+      - type: rewrite
+        source: /auth/callback
+        destination: /auth.html
+      - type: rewrite
+        source: /login
+        destination: /auth.html
+      - type: rewrite
+        source: /signup
+        destination: /auth.html
+      - type: rewrite
+        source: /admin
+        destination: /admin/index.html
+      - type: rewrite
+        source: /portal
+        destination: /portal/index.html
       - type: rewrite
         source: /agentmesh
-        destination: /agentmesh-linear.html
+        destination: /agentmesh.html
+      - type: rewrite
+        source: /agentmesh-control
+        destination: /agentmesh-control.html
       - type: rewrite
         source: /pricing
-        destination: /pricing-linear.html
+        destination: /pricing.html
       - type: rewrite
         source: /services
         destination: /services.html
@@ -347,10 +667,10 @@ services:
         destination: /research-linear.html
       - type: rewrite
         source: /company
-        destination: /company-v2.html
+        destination: /company.html
       - type: rewrite
         source: /contact
-        destination: /contact-linear.html
+        destination: /contact.html
       - type: rewrite
         source: /privacy
         destination: /privacy-v2.html
