@@ -26,6 +26,7 @@ from .policy import DenyAllPolicy
 from .providers import (FallbackProvider, ProviderAuthError, ProviderError, ProviderRateLimited, ProviderTimeout, ProviderUnavailable, build_provider_chain)
 from .runtime import Agent, AgentConfig
 from .tools import ToolRegistry
+from .billing import register_billing
 
 APP_NAME = "AgentMesh API"
 # Public accounts stay disabled until durable database-backed identity is deployed.
@@ -417,3 +418,4 @@ def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
         yield f'data: {{"type":"done","session_id":"{session_id}","run_id":"{result.run_id}"}}\n\n'
 
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+\n\n# Billing routes remain gated until durable account storage is enabled.\nregister_billing(app, _account_from_request, ACCOUNT_STORAGE_READY)\n
